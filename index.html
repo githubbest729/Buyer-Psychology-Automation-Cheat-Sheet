@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automation Offer Console — Buyer Psychology &amp; Demographics Cheat Sheet</title>
+<style>
+:root{
+  --bg:#0F1419;
+  --surface:#161D27;
+  --surface-2:#1D2530;
+  --border:#2A3441;
+  --text:#E8EAED;
+  --text-dim:#8B95A1;
+  --text-faint:#5B6672;
+  --accent:#FF8A3D;
+  --accent-dim:#B85E1F;
+  --flow:#4FD1C5;
+  --flow-dim:#2E7D74;
+  --danger:#FF6B6B;
+  --good:#7CD992;
+  --code-bg:#0B0F14;
+  --shadow: 0 8px 24px rgba(0,0,0,.35);
+  --radius:10px;
+  --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+html[data-theme="light"]{
+  --bg:#F5F3EE;
+  --surface:#FFFFFF;
+  --surface-2:#FBF9F5;
+  --border:#E2DDD1;
+  --text:#1A1F26;
+  --text-dim:#5B6672;
+  --text-faint:#8B95A1;
+  --accent:#D9601F;
+  --accent-dim:#F0A868;
+  --flow:#1E8E82;
+  --flow-dim:#7FCFC7;
+  --danger:#C0392B;
+  --good:#2E8B57;
+  --code-bg:#EFECE3;
+  --shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.5;
+  transition:background .2s ease,color .2s ease;
+}
+::selection{background:var(--accent);color:#0F1419;}
+
+/* ---------- Layout shell ---------- */
+.app{display:flex;min-height:100vh;}
+
+.sidebar{
+  width:270px;
+  flex-shrink:0;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+  padding:18px 0 40px;
+}
+.sidebar::-webkit-scrollbar{width:6px;}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px;}
+
+.brand{
+  padding:0 18px 16px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:8px;
+}
+.brand .node-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  color:var(--flow);text-transform:uppercase;
+  background:rgba(79,209,197,.08);
+  border:1px solid var(--flow-dim);
+  padding:3px 8px;border-radius:20px;margin-bottom:10px;
+}
+.brand .node-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--flow);box-shadow:0 0 6px var(--flow);}
+.brand h1{font-size:16px;margin:0 0 4px;letter-spacing:-.01em;}
+.brand p{font-size:12px;color:var(--text-dim);margin:0;}
+
+.nav-search{padding:12px 18px;border-bottom:1px solid var(--border);margin-bottom:6px;}
+.nav-search input{
+  width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);font-size:13px;font-family:var(--sans);
+}
+.nav-search input:focus{outline:2px solid var(--accent);outline-offset:1px;}
+
+.navlist{list-style:none;margin:0;padding:0 8px;position:relative;}
+.navlist::before{
+  content:"";position:absolute;left:19px;top:6px;bottom:6px;width:1px;background:var(--border);
+}
+.navlist li{position:relative;}
+.navlist a{
+  display:flex;align-items:center;gap:10px;
+  padding:7px 10px 7px 8px;margin-left:6px;
+  color:var(--text-dim);text-decoration:none;font-size:13px;border-radius:7px;
+}
+.navlist a .node-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--surface-2);border:2px solid var(--text-faint);
+  flex-shrink:0;position:relative;z-index:1;
+}
+.navlist a:hover{background:var(--surface-2);color:var(--text);}
+.navlist a:hover .node-dot{border-color:var(--accent);}
+.navlist a.active{background:rgba(255,138,61,.1);color:var(--accent);font-weight:600;}
+.navlist a.active .node-dot{background:var(--accent);border-color:var(--accent);box-shadow:0 0 6px var(--accent);}
+
+.main{flex:1;min-width:0;padding:26px 34px 80px;max-width:1180px;}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:22px;flex-wrap:wrap;
+}
+.topbar .search-global{position:relative;flex:1;min-width:240px;max-width:480px;}
+.topbar .search-global input{
+  width:100%;padding:10px 14px 10px 34px;border-radius:9px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);font-size:14px;
+}
+.topbar .search-global::before{
+  content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-dim);font-size:15px;
+}
+.topbar .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.btn{
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  padding:9px 14px;border-radius:9px;font-size:13px;cursor:pointer;font-family:var(--sans);
+  display:inline-flex;align-items:center;gap:6px;transition:border-color .15s, color .15s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent);}
+.btn.primary{background:var(--accent);color:#0F1419;border-color:var(--accent);font-weight:600;}
+.btn.primary:hover{opacity:.9;color:#0F1419;}
+.btn.small{padding:5px 9px;font-size:11.5px;border-radius:6px;}
+
+.searchcount{font-family:var(--mono);font-size:12px;color:var(--text-dim);}
+
+section.block{
+  margin-bottom:14px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+}
+.block-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:16px 20px;cursor:pointer;user-select:none;
+}
+.block-head:hover{background:var(--surface-2);}
+.block-head .htitle{display:flex;align-items:center;gap:10px;}
+.block-head .num{
+  font-family:var(--mono);font-size:11px;color:var(--flow);
+  border:1px solid var(--flow-dim);padding:2px 7px;border-radius:20px;
+}
+.block-head h2{font-size:16px;margin:0;letter-spacing:-.01em;}
+.block-head .sub{font-size:12px;color:var(--text-dim);margin-top:2px;}
+.chev{transition:transform .2s;color:var(--text-dim);font-size:13px;}
+.block.open .chev{transform:rotate(90deg);}
+.block-body{padding:0 20px 20px;display:none;}
+.block.open .block-body{display:block;}
+
+.intro-line{color:var(--text-dim);font-size:13.5px;margin:0 0 16px;max-width:820px;}
+
+/* ---------- Cards / grids ---------- */
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));}
+.card{
+  background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;
+}
+.card h3{margin:0 0 8px;font-size:14.5px;display:flex;align-items:center;gap:8px;}
+.card .tag{
+  font-family:var(--mono);font-size:10px;color:var(--accent);border:1px solid var(--accent-dim);
+  padding:1px 6px;border-radius:20px;flex-shrink:0;
+}
+.card dl{margin:0;font-size:13px;}
+.card dt{color:var(--text-dim);font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-top:8px;}
+.card dt:first-child{margin-top:0;}
+.card dd{margin:2px 0 0;color:var(--text);}
+.card .copyline{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
+  background:var(--code-bg);border:1px dashed var(--border);border-radius:7px;
+  padding:8px 10px;margin-top:4px;font-size:12.5px;
+}
+
+/* ---------- Tables ---------- */
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px;}
+thead th{
+  background:var(--surface-2);text-align:left;padding:10px 12px;
+  font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-dim);
+  border-bottom:1px solid var(--border);position:sticky;top:0;
+}
+tbody td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+tbody tr:hover{background:rgba(255,138,61,.05);}
+tbody tr:last-child td{border-bottom:none;}
+
+/* ---------- Chips / list items (hooks, ctas, words) ---------- */
+.chipfilters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.chip{
+  font-family:var(--mono);font-size:11.5px;padding:5px 11px;border-radius:20px;
+  border:1px solid var(--border);color:var(--text-dim);cursor:pointer;background:var(--surface-2);
+}
+.chip:hover{border-color:var(--accent);color:var(--accent);}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#0F1419;font-weight:600;}
+
+.itemlist{display:flex;flex-direction:column;gap:6px;}
+.item-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:8px;
+  padding:9px 12px;font-size:13.5px;
+}
+.item-row .cat{
+  font-family:var(--mono);font-size:10px;color:var(--flow);white-space:nowrap;flex-shrink:0;
+}
+.item-row .txt{flex:1;}
+.copybtn{
+  border:1px solid var(--border);background:transparent;color:var(--text-dim);
+  border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;flex-shrink:0;font-family:var(--mono);
+}
+.copybtn:hover{border-color:var(--flow);color:var(--flow);}
+.copybtn.copied{border-color:var(--good);color:var(--good);}
+
+.wordcloud{display:flex;flex-wrap:wrap;gap:6px;}
+.wordchip{
+  font-size:12.5px;padding:5px 10px;border-radius:6px;background:var(--surface-2);
+  border:1px solid var(--border);cursor:pointer;
+}
+.wordchip:hover{border-color:var(--accent);color:var(--accent);}
+
+.wordgroup{margin-bottom:16px;}
+.wordgroup h4{
+  font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim);margin:0 0 8px;
+  display:flex;align-items:center;gap:8px;
+}
+.wordgroup h4::after{content:"";flex:1;height:1px;background:var(--border);}
+
+.checklist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+.checklist li{
+  display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--border);
+  border-radius:8px;padding:10px 12px;font-size:13.5px;
+}
+.checklist input{width:16px;height:16px;accent-color:var(--accent);}
+
+.flow-steps{display:flex;flex-direction:column;gap:0;}
+.flow-step{display:flex;gap:14px;position:relative;padding-bottom:18px;}
+.flow-step:last-child{padding-bottom:0;}
+.flow-step .fdot{
+  width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:2px solid var(--flow);
+  display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--flow);
+  flex-shrink:0;z-index:1;
+}
+.flow-step:not(:last-child)::before{
+  content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--border);
+}
+.flow-step .fbody h4{margin:0 0 3px;font-size:14px;}
+.flow-step .fbody p{margin:0;font-size:13px;color:var(--text-dim);}
+
+.badge{
+  display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:20px;
+  border:1px solid var(--border);color:var(--text-dim);margin-right:4px;
+}
+.badge.fear{color:var(--danger);border-color:var(--danger);}
+.badge.good{color:var(--good);border-color:var(--good);}
+.badge.flow{color:var(--flow);border-color:var(--flow-dim);}
+
+.empty-state{padding:30px 10px;text-align:center;color:var(--text-dim);font-size:13px;}
+
+footer.note{text-align:center;color:var(--text-faint);font-size:11.5px;padding:20px 0 0;}
+
+/* ---------- Print ---------- */
+@media print{
+  .sidebar,.topbar,.copybtn,.chipfilters,.nav-search{display:none !important;}
+  .app{display:block;}
+  .main{max-width:100%;padding:0;}
+  section.block{break-inside:avoid;border:1px solid #ccc;}
+  .block-body{display:block !important;}
+  body{background:#fff;color:#000;}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .sidebar{
+    position:fixed;left:-280px;top:0;bottom:0;z-index:50;transition:left .25s;box-shadow:var(--shadow);
+  }
+  .sidebar.open{left:0;}
+  .main{padding:16px;width:100%;}
+  .menubtn{display:inline-flex;}
+  table{min-width:520px;}
+}
+.menubtn{display:none;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;}
+.overlay.show{display:block;}
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay"></div>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <span class="node-tag"><span class="dot"></span>console v1.0</span>
+    <h1>Automation Offer Console</h1>
+    <p>Buyer psychology &amp; demographics — for daily LinkedIn content.</p>
+  </div>
+  <div class="nav-search">
+    <input type="text" id="navFilter" placeholder="Jump to section...">
+  </div>
+  <ul class="navlist" id="navList"></ul>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <button class="btn menubtn" id="menuBtn">☰ Menu</button>
+    <div class="search-global">
+      <input type="text" id="globalSearch" placeholder="Search everything — pain points, hooks, CTAs, objections, words...">
+    </div>
+    <div class="controls">
+      <span class="searchcount" id="searchCount"></span>
+      <button class="btn" id="expandAll">Expand all</button>
+      <button class="btn" id="collapseAll">Collapse all</button>
+      <button class="btn" id="printBtn">🖨 Print</button>
+      <button class="btn primary" id="themeToggle">☀ Light</button>
+    </div>
+  </div>
+
+  <div id="sections"></div>
+
+  <footer class="note">Automation Offer Console — built for daily LinkedIn writing. No data leaves this file. Works fully offline.</footer>
+</main>
+</div>
+
+<script>
+/* ================= SECTION 1: BUYER PSYCHOLOGY PRINCIPLES ================= */
+const PSYCH = [
+{name:"Emotional Buying",def:"People buy first with emotion, then justify with logic.",why:"Decisions are made in the limbic brain before the logical brain builds a rationale for them.",example:"\"I didn't build this agency to spend my weekends fixing spreadsheets.\"",automation:"Position automation as buying back Saturdays, not buying software.",post:"Post a before/after story: founder working weekends vs. founder at his kid's game while automation runs.",cta:"Comment 'FREE SATURDAYS' and I'll send you the exact workflow."},
+{name:"Logical Buying",def:"Buyers use numbers, ROI, and comparisons to validate a decision they've already emotionally leaned toward.",why:"Especially true for CFOs, ops leads, and analytical buyers who need a defensible business case.",example:"\"This workflow saved 14 hours/week — about $2,800/month in recovered payroll time.\"",automation:"Always attach a number to the automation: hours saved, leads recovered, errors eliminated.",post:"Share a simple before/after time-cost table for a workflow you built.",cta:"Want the ROI calculator I use with clients? Comment 'ROI'."},
+{name:"Fear Buying",def:"People act to avoid a negative outcome more than to gain a positive one.",why:"Loss looms larger than gain — the brain is wired to protect against downside first.",example:"\"Your competitors are already using AI to respond to leads in 60 seconds. You're still checking email at 9am.\"",automation:"Frame manual processes as competitive risk, not just inefficiency.",post:"\"3 signs your business is about to get automated out of the market.\"",cta:"DM me 'AUDIT' before your competitor does this first."},
+{name:"Status Buying",def:"People buy things that signal who they are or want to be seen as.",why:"Being 'the automated agency' or 'the AI-powered founder' is an identity upgrade, not just a tool purchase.",example:"\"The agencies winning right now aren't the biggest — they're the most automated.\"",automation:"Sell being an early-adopter/innovator identity alongside the workflow itself.",post:"\"What separates a $50k/mo agency from a $500k/mo agency? Not headcount. Systems.\"",cta:"Want to be the agency everyone asks 'how do you do so much with so few people?' Let's talk."},
+{name:"Convenience Buying",def:"People pay to remove friction, even when they could technically do it themselves.",why:"Time and mental energy are scarcer than money for busy decision makers.",example:"\"You could learn n8n yourself in 6 months. Or have this running by Friday.\"",automation:"Sell the done-for-you speed, not just the capability.",post:"\"You don't need to learn automation. You need someone who already has.\"",cta:"Book a 20-min build call — I'll map it live."},
+{name:"Time-Saving Buying",def:"Time is the one resource that can't be earned back, making time-saving offers universally persuasive.",why:"Every founder's real bottleneck is hours in the day, not ideas.",example:"\"This automation gave the founder back 11 hours a week — enough to launch a second offer.\"",automation:"Quantify hours saved per week/month for every workflow you pitch.",post:"\"How I gave a coaching client back 40 hours a month with 3 workflows.\"",cta:"Comment 'HOURS' for the breakdown."},
+{name:"Money-Saving Buying",def:"Buyers respond strongly to direct cost reduction, not just revenue growth.",why:"Saved cost feels certain; new revenue feels speculative — certainty is persuasive.",example:"\"Replaced a $4,200/month ops hire with a $400/month automation stack.\"",automation:"Compare automation cost vs. headcount cost explicitly.",post:"\"The $4,200 job I automated for $400/month.\"",cta:"Want the stack? Comment 'STACK'."},
+{name:"Risk Reduction",def:"Buyers seek to minimize the chance of a bad outcome from their decision.",why:"No one wants to be the person who championed a failed tool internally.",example:"\"We start with one workflow, prove the ROI in 2 weeks, then scale.\"",automation:"Offer a small pilot workflow before a full system build.",post:"\"Why I never sell a full automation system on the first call.\"",cta:"Start with a $497 pilot workflow — no long-term risk."},
+{name:"Trust Building",def:"People buy from those they believe are competent and have their interest at heart.",why:"Automation touches sensitive systems (CRM, data, money) — trust is the real gatekeeper.",example:"Share screen recordings of real workflows running live, not mockups.",automation:"Show the actual n8n/Make canvas running, not just a claim.",post:"\"Here's the exact workflow live — no smoke, no mirrors.\"",cta:"Want to see it running on your own data? Book a free audit."},
+{name:"Authority",def:"People defer to those perceived as experts, reducing their own decision effort.",why:"Buyers can't evaluate technical automation depth themselves, so they look for signals of expertise.",example:"\"After building 120+ automations for agencies, here's the #1 mistake I see.\"",automation:"Publish specific, technical breakdowns that only an expert could write.",post:"\"120 automations later, here's what actually moves revenue.\"",cta:"Follow for the workflow breakdown every week."},
+{name:"Social Proof",def:"People look to others' behavior to decide what's correct or safe to do.",why:"Reduces perceived risk — 'if it worked for someone like me, it will work for me.'",example:"\"3 agencies this month automated their lead intake. Here's what changed.\"",automation:"Share client results (with permission) as proof, even anonymized.",post:"\"Client update: automation #47 just crossed 1,000 leads processed with zero manual entry.\"",cta:"Want to be case study #48? DM me."},
+{name:"Scarcity",def:"Limited availability increases perceived value and urgency.",why:"People value what they might lose access to more than what's freely available.",example:"\"Only taking 3 automation builds this month — booked calendar after that.\"",automation:"Cap monthly onboarding slots for automation builds.",post:"\"2 build slots left for July. After that, September.\"",cta:"Grab one of the 2 remaining slots — comment 'SLOT'."},
+{name:"Urgency",def:"A time constraint pushes people to act now instead of later.",why:"Delay is the default human behavior; urgency overrides procrastination.",example:"\"Every week you wait to automate lead response, you're losing leads to whoever replies first.\"",automation:"Tie urgency to a real cost of inaction (lost leads, compounding manual hours).",post:"\"The cost of waiting one more month to automate: 40 lost hours plus an unknown number of cold leads.\"",cta:"Let's fix it this week, not next quarter."},
+{name:"Reciprocity",def:"People feel obligated to give back after receiving something of value.",why:"A free, genuinely useful resource creates goodwill and lowers resistance to a future ask.",example:"Give away a free n8n workflow template with real value.",automation:"Publish free workflow templates/blueprints as lead magnets.",post:"\"Free: the exact lead-routing workflow I charge $1,500 for. Link in comments.\"",cta:"Comment 'TEMPLATE' and I'll send it over."},
+{name:"Consistency",def:"People act in ways consistent with previous commitments and self-image.",why:"Once someone says 'I want to be more efficient,' they feel pressure to follow through.",example:"Ask a small yes ('want the free audit?') before the bigger ask (the paid build).",automation:"Use a free audit as the first small commitment before proposing the paid build.",post:"\"Say yes to a free 15-min audit. See where that leads.\"",cta:"Book the free audit — no pitch, just a report."},
+{name:"Commitment",def:"Public or written commitments increase the likelihood of follow-through.",why:"People are more likely to act on a decision they've stated publicly.",example:"\"Comment 'IN' if you're committing to automate one process by Friday.\"",automation:"Turn engagement into a public micro-commitment.",post:"\"Comment 'IN' if you're finally automating your follow-up sequence this month.\"",cta:"Type 'IN' below — I'll hold you to it (and help)."},
+{name:"Curiosity",def:"An information gap creates a compulsion to find the missing piece.",why:"The brain treats unresolved questions like unfinished tasks — mildly uncomfortable until closed.",example:"\"There's one automation every agency owner builds wrong. It's not the one you think.\"",automation:"Tease a specific insight without giving it away in the hook.",post:"\"The automation mistake that's quietly costing agencies six figures a year.\"",cta:"Comment 'WHICH ONE' and I'll tell you."},
+{name:"Pattern Interruption",def:"Breaking an expected pattern captures attention that's otherwise scrolling past.",why:"The feed trains the brain to ignore familiar formats; interruption forces a re-look.",example:"Opening a post with a number, a contradiction, or a blunt claim instead of a question.",automation:"Open posts with an unexpected automation result instead of a generic intro.",post:"\"I fired my VA. An automation replaced her in 4 hours.\"",cta:"Read on for what actually happened."},
+{name:"Loss Aversion",def:"Losses are felt roughly twice as strongly as equivalent gains.",why:"Framing a missed opportunity as a loss is more motivating than framing it as a gain.",example:"\"You're not saving $2,000/month by not automating — you're losing it.\"",automation:"Reframe 'you could gain X' as 'you're currently losing X.'",post:"\"You're not missing an opportunity. You're bleeding $2k a month you can't see.\"",cta:"Stop the bleed — book a free workflow audit."},
+{name:"Anchoring",def:"The first number or reference point shown heavily influences subsequent judgment.",why:"People judge value relative to the first anchor, not in isolation.",example:"\"A full-time ops hire costs $4,500/month. This automation costs $400.\"",automation:"Anchor your automation price against a headcount or agency retainer cost.",post:"\"$4,500 ops hire vs. $400 automation. Same output.\"",cta:"Want the $400 version? Let's talk."},
+{name:"Framing",def:"How information is presented changes its perceived meaning, even if the facts are identical.",why:"'95% success rate' persuades more than '5% failure rate' despite being the same statistic.",example:"\"This workflow captures 95% of leads instantly\" vs \"5% of leads are missed.\"",automation:"Always frame automation outcomes in positive-capture language.",post:"\"95% of your leads get an instant response. What about the other 5%? Let's close that gap.\"",cta:"Get to 100% — comment 'CLOSE THE GAP'."},
+{name:"Cognitive Bias",def:"Mental shortcuts cause predictable, repeatable deviations from purely rational decisions.",why:"Understanding common biases (confirmation, recency, bandwagon) helps you write content that meets people where their brain already is.",example:"Recency bias: people overweight the last thing they saw — post consistently to stay top of mind.",automation:"Use recency bias by posting daily so you're the automation expert they think of first.",post:"\"Why the agency that posts daily gets the call, not the one with the best portfolio.\"",cta:"Follow for daily automation breakdowns."},
+{name:"Decision Fatigue",def:"The quality of decisions declines after a long series of decisions, making simplicity persuasive.",why:"Busy founders have limited decision bandwidth left by the time they see your offer.",example:"\"One call. One workflow. One clear price. No 40-page proposal.\"",automation:"Simplify the offer into one clear next step, not multiple options.",post:"\"I stopped giving clients 3 pricing options. Here's what happened to close rate.\"",cta:"One call, one plan. Book it below."},
+{name:"Authority via Specificity",def:"Precise, specific numbers and details read as more credible than round, vague claims.",why:"Specificity signals real measurement rather than a marketing guess.",example:"\"Reduced lead response time from 4.2 hours to 47 seconds\" vs \"much faster.\"",automation:"Always use exact, slightly odd numbers in results (47 seconds, not '1 minute').",post:"\"4.2 hours to 47 seconds. Here's the exact workflow.\"",cta:"Comment 'WORKFLOW' for the breakdown."},
+{name:"Endowment Effect",def:"People value something more once they feel ownership over it, even partial.",why:"Letting a prospect co-design part of the workflow increases attachment before they pay.",example:"Map the workflow live on a call and let the client name the steps.",automation:"Use a free workflow mapping session so the client feels ownership before buying.",post:"\"Why I map the workflow with the client before I ever mention price.\"",cta:"Book a free mapping session — no pitch, just the plan."}
+];
+
+/* ================= SECTION 2: AWARENESS STAGES ================= */
+const AWARENESS = [
+{stage:"Unaware",think:"\"Business is just hard right now, this is normal.\"",feel:"Numb, resigned, mildly overwhelmed but not alarmed.",content:"Educational content that names an invisible cost (time, errors, missed leads) they haven't labeled yet.",post:"\"You probably don't realize how many hours your team spends on this one task.\"",cta:"No CTA yet — just plant the seed. Soft CTA: 'Follow for more.'",angle:"Introduce the concept of 'invisible automation opportunities' inside everyday tasks."},
+{stage:"Problem Aware",think:"\"I know follow-up is slipping through the cracks, I just don't know why.\"",feel:"Frustrated, slightly anxious about what it's costing them.",content:"Content that names the problem precisely and validates the frustration.",post:"\"If leads go cold after 24 hours, it's not your sales team's fault. It's your system's.\"",cta:"'Comment PROBLEM if this sounds familiar.'",angle:"Show the automation category (lead routing, follow-up, CRM sync) as the missing piece."},
+{stage:"Solution Aware",think:"\"I know automation could fix this, but I don't know which kind.\"",feel:"Curious, cautiously optimistic, comparing options mentally.",content:"Comparison and education content: n8n vs Zapier vs Make, AI agent vs simple workflow.",post:"\"n8n vs Zapier vs Make: which one actually fits a 10-person agency?\"",cta:"'DM me your stack and I'll tell you what fits.'",angle:"Position yourself as the guide who chooses the right tool for their specific situation."},
+{stage:"Product Aware",think:"\"I know you build automations. Is this person actually good?\"",feel:"Evaluating trust, comparing you to other providers.",content:"Proof content: case studies, before/afters, live builds, testimonials.",post:"\"Here's the exact automation I built for a real estate brokerage, start to finish.\"",cta:"'Book a free audit to see what this would look like for you.'",angle:"Differentiate on speed, communication, and post-launch support, not just tooling."},
+{stage:"Most Aware",think:"\"I'm ready. What's the process and the price?\"",feel:"Ready to act, wants clarity and a low-friction next step.",content:"Direct offer content: pricing, process, guarantee, next step.",post:"\"Here's exactly what working with me looks like, week by week.\"",cta:"'Book your build call — link in bio.'",angle:"Remove friction: clear process, clear price anchor, clear first step."}
+];
+
+/* ================= SECTION 6: DECISION MAKER PROFILES ================= */
+const DECISION_MAKERS = [
+{role:"CEO",goals:"Predictable growth, scalable systems, less reliance on any single person.",fears:"Being blindsided by inefficiency he can't see, growth outpacing operations.",kpis:"Revenue growth, margin, headcount efficiency, valuation multiple.",pain:"Spends time on decisions that should be systemized; can't see where hours are actually going.",trigger:"A visible failure (missed deal, angry client) traced back to a manual process.",angle:"Position automation as a systems/valuation play, not a task fix.",cta:"\"Book a 20-min systems audit — I'll show you 3 leaks before we talk price.\""},
+{role:"Founder (Startup)",goals:"Ship fast, prove product-market fit, do more with a lean team.",fears:"Running out of runway, hiring too early, looking unfundable.",kpis:"MRR growth, CAC, burn rate, activation rate.",pain:"Wearing 5 hats, manual onboarding and support eating founder hours.",trigger:"Realizing a competitor with fewer people is shipping faster because of automation.",angle:"Position automation as extending runway by replacing a hire.",cta:"\"Want the exact stack that replaced a $60k/yr hire? Comment 'STACK'.\""},
+{role:"CMO",goals:"Pipeline growth, campaign attribution, marketing ROI proof.",fears:"Marketing being blamed for weak sales, disconnected tools, bad data.",kpis:"MQLs, pipeline generated, CAC, campaign ROI.",pain:"Leads sit in a spreadsheet before sales ever sees them.",trigger:"A board meeting where lead-to-close data can't be explained.",angle:"Position automation as closing the attribution gap between marketing and sales.",cta:"\"Want your MQL-to-close funnel automated and trackable? Let's map it.\""},
+{role:"COO",goals:"Operational efficiency, reduced error rate, scalable SOPs.",fears:"Process breakdown at scale, key-person dependency, compliance risk.",kpis:"Cost per unit of output, error rate, cycle time.",pain:"SOPs exist on paper but aren't actually followed or enforced.",trigger:"A costly error traced to a manual handoff between teams.",angle:"Position automation as SOP enforcement, not just speed.",cta:"\"Send me your messiest handoff — I'll map how to automate it.\""},
+{role:"Operations Manager",goals:"Smooth daily execution, fewer fires to put out.",fears:"Getting blamed when something manual slips through.",kpis:"On-time completion rate, ticket/task backlog, team utilization.",pain:"Constantly chasing people for status updates manually.",trigger:"A dropped task that caused a client complaint.",angle:"Position automation as removing you from being the bottleneck.",cta:"\"Comment 'CHASING' if you're tired of chasing status updates.\""},
+{role:"Sales Manager",goals:"Hit quota, shorten sales cycle, improve rep productivity.",fears:"Leads going cold, reps spending time on admin instead of selling.",kpis:"Win rate, sales cycle length, quota attainment.",pain:"Reps spend hours a week on CRM data entry instead of selling.",trigger:"Losing a deal because follow-up was late.",angle:"Position automation as buying back selling time for the team.",cta:"\"Want your reps to sell 5 more hours a week? DM 'SELL MORE'.\""},
+{role:"Marketing Manager",goals:"Consistent content output, lead capture, nurture sequences that convert.",fears:"Campaigns falling apart due to manual bottlenecks, missed follow-up.",kpis:"Lead volume, engagement rate, email open/click rate.",pain:"Manually moving leads between ad platform, CRM, and email tool.",trigger:"A campaign that generated leads no one followed up with.",angle:"Position automation as closing the loop between ad spend and follow-up.",cta:"\"Want every lead auto-tagged and nurtured within 60 seconds? Let's talk.\""},
+{role:"Agency Owner",goals:"Scale client capacity without scaling headcount 1:1, protect margins.",fears:"Burnout, client churn from slow delivery, team turnover risking client relationships.",kpis:"Client retention, profit per employee, delivery turnaround time.",pain:"Onboarding, reporting, and client comms eat into billable/strategic time.",trigger:"Losing a client over slow reporting or communication.",angle:"Position automation as a margin and retention play, not just efficiency.",cta:"\"Want your onboarding automated end-to-end? Comment 'ONBOARD'.\""},
+{role:"Business Owner (SMB)",goals:"Stability, predictable cash flow, less personal time spent 'in' the business.",fears:"The business collapsing without them, cash flow surprises.",kpis:"Monthly revenue, profit margin, personal hours worked.",pain:"Still doing tasks a $15/hr employee could do, except it's automatable for less.",trigger:"Realizing they haven't taken a real day off in months.",angle:"Position automation as reclaiming personal time and reducing dependency on the owner.",cta:"\"What would you do with 10 extra hours a week? Comment your answer.\""},
+{role:"HR Manager",goals:"Faster hiring, lower turnover, smoother onboarding.",fears:"Losing good candidates to slow hiring processes, compliance mistakes.",kpis:"Time-to-hire, turnover rate, onboarding completion rate.",pain:"Manually screening resumes and scheduling interviews across many candidates.",trigger:"Losing a strong candidate to a faster-moving competitor.",angle:"Position automation as shrinking time-to-hire without adding recruiters.",cta:"\"Want candidates screened and scheduled automatically? DM 'HIRE'.\""},
+{role:"Recruiter",goals:"Fill roles fast, keep a full pipeline, hit placement targets.",fears:"Candidates ghosting, pipeline drying up, manual sourcing burnout.",kpis:"Placements per month, time-to-fill, pipeline volume.",pain:"Hours spent manually messaging and following up with candidates.",trigger:"Missing a placement bonus because follow-up was too slow.",angle:"Position automation as an always-on candidate follow-up system.",cta:"\"Want candidate follow-up on autopilot? Comment 'PIPELINE'.\""},
+{role:"IT Manager",goals:"System reliability, secure integrations, fewer support tickets.",fears:"Automation introducing security risk or breaking existing systems.",kpis:"Uptime, ticket resolution time, integration error rate.",pain:"Being asked to 'just connect the tools' with no real integration plan.",trigger:"An integration failure that caused data loss or downtime.",angle:"Position automation as documented, secure, and maintainable, not a hacky one-off Zap.",cta:"\"Want a documented, secure integration plan? Let's scope it.\""}
+];
+
+/* ================= SECTION 3: CUSTOMER PAIN POINTS BY INDUSTRY ================= */
+const PAINS = [
+{industry:"Marketing",pain:"Leads sit unread in a shared inbox for hours before anyone responds.",emotion:"Frustration, guilt over lost opportunity",cost:"20-30% of leads go cold before first contact",automation:"Instant lead capture + auto-tag + Slack/CRM alert workflow",hook:"Your leads aren't cold. Your response time is.",offer:"Instant Lead Response System"},
+{industry:"Marketing",pain:"Reporting on campaign performance is manually pulled from 4 different dashboards.",emotion:"Exhaustion, dread before client meetings",cost:"3-5 hours/week per client account",automation:"Automated cross-platform reporting dashboard delivered every Monday",hook:"I stopped building reports by hand. Here's what replaced it.",offer:"Automated Client Reporting Workflow"},
+{industry:"Marketing",pain:"Ad spend keeps going to campaigns nobody remembered to pause.",emotion:"Regret, embarrassment",cost:"Hundreds to thousands in wasted spend monthly",automation:"Auto-pause rules triggered by performance thresholds",hook:"The $3,000 ad spend mistake that automation would have caught in 10 seconds.",offer:"Ad Spend Guardrail Automation"},
+{industry:"Sales",pain:"Reps forget to follow up after the third touchpoint.",emotion:"Anxiety about missed quota",cost:"Estimated 10-20% of pipeline lost to follow-up drop-off",automation:"Automated multi-touch follow-up sequences tied to CRM stage",hook:"Your CRM isn't broken. Your follow-up discipline is.",offer:"Automated Follow-Up Sequencer"},
+{industry:"Sales",pain:"CRM data entry eats up hours reps could spend selling.",emotion:"Resentment toward admin work",cost:"5-8 hours/week per rep",automation:"Auto-logging calls, emails, and notes directly into CRM",hook:"I gave a sales team back 400 hours a year. Here's how.",offer:"CRM Auto-Logging Workflow"},
+{industry:"Sales",pain:"No visibility into which leads are actually sales-ready.",emotion:"Frustration, wasted effort chasing cold leads",cost:"Wasted hours on unqualified leads",automation:"AI lead scoring workflow that ranks and routes leads automatically",hook:"Not all leads deserve a call. Here's how to know which ones do.",offer:"AI Lead Scoring System"},
+{industry:"HR",pain:"Onboarding paperwork is chased manually across email threads.",emotion:"Overwhelm during hiring surges",cost:"2-4 hours per new hire in admin time",automation:"Automated onboarding sequence: docs, accounts, welcome emails",hook:"Onboarding shouldn't take a week of chasing signatures.",offer:"Automated Employee Onboarding Flow"},
+{industry:"HR",pain:"Employee questions about policy get repeated to HR constantly.",emotion:"Fatigue from answering the same questions",cost:"Hours per week in repetitive Q&A",automation:"AI chatbot trained on HR policy docs for instant employee answers",hook:"HR answered the same PTO question 40 times this month. An AI agent could have answered all 40.",offer:"HR Policy AI Assistant"},
+{industry:"Recruitment",pain:"Resume screening for high-volume roles takes days.",emotion:"Pressure from hiring managers to move faster",cost:"Days of delay per open role",automation:"AI resume screening and ranking workflow",hook:"200 resumes. 20 minutes. Here's the automation.",offer:"AI Resume Screening Workflow"},
+{industry:"Recruitment",pain:"Candidates ghost because interview scheduling takes too many email round-trips.",emotion:"Frustration, lost placements",cost:"Lost candidates and lost fees",automation:"Automated interview scheduling synced to calendars",hook:"You didn't lose that candidate to a competitor. You lost them to your scheduling process.",offer:"Automated Interview Scheduler"},
+{industry:"Operations",pain:"SOPs live in someone's head, not in a system.",emotion:"Anxiety about key-person dependency",cost:"Risk of total breakdown if that person leaves",automation:"Workflow automation that encodes the SOP into an actual system",hook:"If your best employee quit tomorrow, would your process survive?",offer:"SOP-to-Automation Conversion"},
+{industry:"Operations",pain:"Manual data entry between disconnected tools causes constant errors.",emotion:"Frustration, blame-shifting between teams",cost:"Cost of errors, rework, and client trust",automation:"API integration workflow that syncs data automatically across tools",hook:"Your team isn't careless. Your tools just don't talk to each other.",offer:"Cross-Platform Data Sync Automation"},
+{industry:"Finance",pain:"Invoices are manually created, sent, and chased for payment.",emotion:"Stress around cash flow unpredictability",cost:"Delayed payments, wasted admin hours",automation:"Automated invoicing and payment reminder workflow",hook:"Late payments aren't a client problem. They're a follow-up problem.",offer:"Automated Invoicing & Collections Flow"},
+{industry:"Finance",pain:"Expense reports and reconciliation are done manually at month-end.",emotion:"Dread before closing the books",cost:"Days of finance team time each month",automation:"Automated expense capture and reconciliation workflow",hook:"Month-end close used to take 5 days. Now it takes 5 hours.",offer:"Automated Reconciliation Workflow"},
+{industry:"Insurance",pain:"Claims intake requires manually re-entering data from forms and emails.",emotion:"Frustration, slow processing anxiety",cost:"Days of delay per claim",automation:"Automated claims intake and data extraction workflow",hook:"Your claims team isn't slow. Your intake process is.",offer:"Automated Claims Intake System"},
+{industry:"Insurance",pain:"Policy renewal reminders are tracked manually in spreadsheets.",emotion:"Anxiety about missed renewals and lost clients",cost:"Lost renewals, lost commission",automation:"Automated renewal reminder and follow-up sequence",hook:"How many renewals slipped through a spreadsheet last quarter?",offer:"Automated Renewal Reminder System"},
+{industry:"Healthcare",pain:"Appointment scheduling and reminders are handled by phone calls.",emotion:"Overwhelm at the front desk",cost:"No-show rate and front-desk labor cost",automation:"Automated appointment booking, confirmation, and reminder system",hook:"No-shows aren't a patient problem. They're a reminder problem.",offer:"Automated Patient Scheduling System"},
+{industry:"Healthcare",pain:"Intake forms are filled out on paper and manually entered into the system.",emotion:"Frustration, compliance anxiety",cost:"Hours of admin time and error risk",automation:"Digital intake form auto-synced to patient records",hook:"Paper intake forms are quietly costing your clinic hours every single day.",offer:"Digital Intake Automation"},
+{industry:"Manufacturing",pain:"Inventory counts are tracked manually and often outdated.",emotion:"Stress around stockouts or overordering",cost:"Lost sales or excess inventory cost",automation:"Automated inventory tracking synced across systems",hook:"Your inventory spreadsheet is lying to you right now.",offer:"Automated Inventory Sync"},
+{industry:"Manufacturing",pain:"Purchase orders require manual approval chains across email.",emotion:"Frustration with slow procurement",cost:"Delayed production timelines",automation:"Automated PO approval workflow with instant routing",hook:"Why does a $200 purchase order take 6 days to approve?",offer:"Automated Purchase Order Workflow"},
+{industry:"Construction",pain:"Project updates are communicated inconsistently across crews and clients.",emotion:"Anxiety about miscommunication and delays",cost:"Rework and client dissatisfaction",automation:"Automated project status updates sent to clients and teams",hook:"Your clients shouldn't have to call you to know what's happening on site.",offer:"Automated Project Update System"},
+{industry:"Construction",pain:"Permit and compliance document tracking is done manually.",emotion:"Fear of missed deadlines and fines",cost:"Risk of fines or project delays",automation:"Automated compliance deadline tracking and alerts",hook:"One missed permit deadline can cost more than a year of automation.",offer:"Compliance Deadline Automation"},
+{industry:"Real Estate",pain:"New leads from listing sites aren't followed up with fast enough.",emotion:"Frustration at losing buyers to faster agents",cost:"Lost commissions",automation:"Instant lead capture and auto-response across all listing sources",hook:"The buyer didn't go cold. They just heard back from someone else first.",offer:"Real Estate Lead Response Automation"},
+{industry:"Real Estate",pain:"Showing schedules are coordinated manually by phone and text.",emotion:"Overwhelm managing multiple properties",cost:"Hours per week in scheduling back-and-forth",automation:"Automated showing scheduler synced to agent and client calendars",hook:"Stop playing phone tag to schedule a 20-minute showing.",offer:"Automated Showing Scheduler"},
+{industry:"Customer Support",pain:"The same 10 questions get answered manually, all day, every day.",emotion:"Burnout, monotony",cost:"Majority of support hours spent on repetitive tickets",automation:"AI chatbot that resolves repetitive tickets automatically",hook:"80% of your tickets are the same 5 questions. An AI agent can handle that today.",offer:"AI Support Chatbot"},
+{industry:"Customer Support",pain:"Ticket routing to the right team member is done manually.",emotion:"Frustration from customers bounced between agents",cost:"Longer resolution time, lower CSAT",automation:"Automated ticket triage and routing workflow",hook:"Your customers aren't annoyed by your product. They're annoyed by getting transferred 3 times.",offer:"Automated Ticket Routing System"},
+{industry:"Ecommerce",pain:"Abandoned carts are never followed up with beyond one generic email.",emotion:"Frustration at leaving money on the table",cost:"Significant recoverable revenue lost monthly",automation:"Automated multi-step abandoned cart recovery sequence",hook:"You're leaving recoverable revenue sitting in abandoned carts right now.",offer:"Abandoned Cart Recovery Automation"},
+{industry:"Ecommerce",pain:"Order status and shipping updates are handled manually via support tickets.",emotion:"Customer anxiety, support team overwhelm",cost:"High ticket volume for a preventable issue",automation:"Automated order status and shipping notification workflow",hook:"Stop answering 'where's my order' 200 times a day.",offer:"Automated Order Status Updates"}
+];
+
+/* ================= SECTION 4: CUSTOMER DESIRES ================= */
+const DESIRES = [
+{desire:"More Sales",emotion:"Ambition, competitiveness, fear of falling behind",reason:"Revenue is the scoreboard every business owner is measured by.",automation:"AI lead scoring + instant follow-up workflows that convert more of the leads already coming in.",angle:"\"You don't have a lead problem. You have a follow-up problem.\""},
+{desire:"Save Time",emotion:"Relief, reclaiming control of the day",reason:"Time is the one resource that can never be bought back.",automation:"Workflow automation that removes repetitive manual tasks from the founder's day.",angle:"\"What would you do with 10 extra hours a week?\""},
+{desire:"Reduce Stress",emotion:"Relief, longing for calm",reason:"Constant firefighting creates chronic low-grade anxiety that rarely gets named directly.",automation:"Automated alerts and error-handling so nothing silently breaks unnoticed.",angle:"\"The stress isn't the workload. It's not knowing what's about to break.\""},
+{desire:"Scale",emotion:"Ambition, pride, desire for legacy",reason:"Growth without systems means growth without margin — owners want size and health.",automation:"Systemized, automated processes that let revenue grow without headcount growing 1:1.",angle:"\"Scaling shouldn't mean hiring your way into more chaos.\""},
+{desire:"More Leads",emotion:"Hope, urgency, competitiveness",reason:"Leads are the fuel every growth conversation starts with.",automation:"Automated outbound and inbound capture systems that widen the top of the funnel.",angle:"\"More leads won't fix a broken follow-up system. Fix that first, then add leads.\""},
+{desire:"Automation Itself",emotion:"Curiosity, FOMO about AI, desire to feel modern",reason:"Automation has become a status marker of a 'modern' business.",automation:"Position yourself as the guide who translates AI hype into practical workflows.",angle:"\"Everyone's talking about AI. Almost no one is actually using it inside their business yet.\""},
+{desire:"Freedom",emotion:"Longing, exhaustion with being needed everywhere",reason:"Many owners started a business for freedom and ended up with another job.",automation:"Systems that let the business run without the owner physically present.",angle:"\"You built a business to get freedom. Right now it owns you back.\""},
+{desire:"Higher Profits",emotion:"Ambition, anxiety about margin pressure",reason:"Revenue growth without margin growth doesn't feel like a win.",automation:"Automations that cut cost per output (fewer manual hours per task, fewer errors).",angle:"\"Revenue went up. Margin didn't. Here's where automation changes that.\""},
+{desire:"Work-Life Balance",emotion:"Guilt over lost family time, longing for presence",reason:"Owners frequently sacrifice personal time first when systems fail.",automation:"Automations that remove the owner as the single point of failure after hours.",angle:"\"You shouldn't need your laptop at your kid's soccer game.\""},
+{desire:"Predictable Systems",emotion:"Relief, desire for control",reason:"Unpredictability creates constant low-level anxiety about what will break next.",automation:"Documented, monitored automated workflows replacing tribal-knowledge processes.",angle:"\"Predictable businesses aren't lucky. They're systemized.\""}
+];
+
+/* ================= SECTION 5: OBJECTIONS (100+) ================= */
+const OBJECTIONS = [
+["Too expensive","Anchored against 'free' manual labor, not against the real cost of hours lost.","Compare cost to the hidden cost of manual hours and errors, not to zero.","\"Automation isn't an expense. It's the cheapest employee you'll ever hire.\""],
+["No budget","Budget exists, but isn't mentally categorized under 'automation' yet.","Reframe as reallocating existing spend (a tool subscription, an admin hire) rather than new spend.","\"You already have the budget. It's just going to the manual version of this right now.\""],
+["Need approval from someone else","Fear of championing something that fails without wider buy-in.","Give them a simple one-pager / ROI summary they can forward internally.","\"Here's the exact one-pager I send clients to get internal buy-in fast.\""],
+["Already have software for this","Sunk cost in an existing tool, fear of redundant spend.","Show automation working alongside existing tools, not replacing them.","\"I don't replace your CRM. I make it actually work the way you hoped it would.\""],
+["Too busy to implement this","Fear that automation adds work before it removes it.","Emphasize the done-for-you build process requiring minimal client time.","\"You'll spend less time in our onboarding call than you do on this one manual task weekly.\""],
+["Not technical enough","Fear of being unable to manage or troubleshoot it later.","Emphasize documentation, training, and ongoing support included.","\"You don't need to understand n8n. You need someone who does.\""],
+["Afraid of AI / new tech","General unfamiliarity breeding distrust of AI-labeled tools.","Demystify with plain-language explanation and small, visible pilot.","\"AI sounds scary until you see it just quietly doing the boring task you hate.\""],
+["Security concerns","Fear of data breach or compliance violation.","Explain data handling, permissions, and security practices clearly.","\"Here's exactly how data flows and who can access it in this workflow.\""],
+["Need to see ROI first","Rational risk-avoidance before committing budget.","Offer a small pilot workflow with a measurable, fast result.","\"Let's prove it on one workflow before you commit to anything bigger.\""],
+["Need a case study","Wants proof it's worked for someone similar.","Share a relevant case study matching their industry/size.","\"Here's what this looked like for an agency your exact size.\""],
+["Need a demo first","Wants to see it before believing the claim.","Offer a live, recorded, or async demo of a similar build.","\"Here's a 3-minute video of the exact workflow running.\""],
+["Don't trust the provider yet","No track record established in the buyer's mind.","Lead with proof, testimonials, and transparent process before pitching.","\"Here's what my last 5 clients said after 30 days.\""],
+["Worried it will break","Fear of fragile, unmaintained automation.","Offer monitoring, alerts, and a support/maintenance plan.","\"Every workflow ships with monitoring so you know before it breaks, not after.\""],
+["Worried about vendor lock-in","Fear of dependency on one person/provider.","Provide documentation and ownership of the workflow itself.","\"You own the workflow. I just build and hand over the keys.\""],
+["Tried automation before and it failed","Past negative experience creating skepticism.","Acknowledge the past failure, explain why this approach differs.","\"Most failed automations fail from bad mapping, not bad tools. Here's how we map it right.\""],
+["Team will resist the change","Fear of internal pushback disrupting adoption.","Involve team early, position automation as removing pain, not jobs.","\"This isn't about replacing your team. It's about giving them their time back.\""],
+["Worried it will replace jobs","Ethical/political concern about layoffs.","Reframe automation as removing tedious tasks, redeploying people to higher-value work.","\"No one got hired to do data entry as their dream job. Let's free them up for real work.\""],
+["Don't understand the technology","Confusion breeds hesitation and delay.","Use plain-language explanations, avoid jargon, use visuals.","\"Forget the tech terms. Here's what it does in plain English.\""],
+["Worried about ongoing maintenance cost","Concern about hidden long-term fees.","Be transparent about maintenance plans and what's included.","\"Here's exactly what maintenance costs and what it covers, no surprises.\""],
+["Prefers to hire an employee instead","Belief that a human is more flexible/reliable than automation.","Compare true cost and speed of hiring vs. automating the same task.","\"Hiring takes 6 weeks and $50k/year. This takes 6 days and $400/month.\""],
+["Not sure automation applies to their industry","Belief their business is 'too unique' to automate.","Share industry-specific examples and reframe the universal processes involved.","\"Every industry has repetitive admin. Here's what that looks like in yours.\""],
+["Worried about losing the personal touch","Fear automation feels impersonal to their customers.","Show how automation can personalize at scale, not strip personalization away.","\"The best automations make customers feel more seen, not less.\""],
+["Doesn't see the problem as urgent","Problem has become normalized as 'just how it is'.","Quantify the ongoing cost of inaction in concrete numbers.","\"This 'normal' process is quietly costing you $2,000 a month. Still not urgent?\""],
+["Wants to do it in-house first","Belief that DIY is cheaper or more controllable.","Compare time-to-value of DIY vs. done-for-you.","\"You can learn this in 6 months, or have it running by Friday. Your call.\""],
+["Concerned about integration with legacy systems","Fear that old software can't connect to new automation.","Explain integration options (API, webhook, middleware) in plain terms.","\"Old system, no API? There's almost always still a way in. Let's check yours.\""],
+["Worried about scalability","Fear the automation won't hold up as the business grows.","Explain how workflows are built to scale with volume.","\"This workflow was built to handle 10x your current volume without changes.\""],
+["Wants multiple quotes first","Standard due-diligence behavior, not necessarily rejection.","Make your quote easy to compare: clear scope, clear price, clear timeline.","\"Compare quotes on 3 things: scope, timeline, and what happens after launch.\""],
+["Unsure which automation platform is right","Confusion between n8n, Zapier, Make, and others.","Offer a plain comparison matched to their specific needs and budget.","\"Here's which platform actually fits a business your size, and why.\""],
+["Doesn't want a long-term contract","Fear of being locked into an ongoing commitment.","Offer flexible or project-based engagement options.","\"No long-term contract. Just one workflow, proven, before anything bigger.\""],
+["Worried the automation won't be exactly right","Fear of paying for something that doesn't fit their exact process.","Offer a mapping/discovery phase before building.","\"We map your exact process first. No guessing, no generic templates.\""],
+["Skeptical of 'AI' marketing hype","Oversaturated market of vague AI claims causing fatigue.","Be specific and technical rather than hype-driven in your messaging.","\"Forget 'AI-powered'. Here's the exact workflow, step by step.\""],
+["Doesn't know where to start","Overwhelmed by too many possible automation options.","Offer a free audit to identify the single highest-impact starting point.","\"Don't try to automate everything. Start with the one thing costing you the most time.\""],
+["Worried about data privacy compliance","Concern about GDPR/HIPAA/industry regulation.","Explain compliance-aware data handling for their specific industry.","\"Here's how this workflow stays compliant with [industry] data rules.\""],
+["Thinks it's only for big companies","Belief automation is out of reach for small businesses.","Show small-business-scale examples and pricing.","\"This $400/month workflow was built for a 4-person team, not an enterprise.\""],
+["Wants to wait until 'business is more stable'","Belief automation is a 'nice to have' for calmer times.","Reframe automation as the thing that creates the stability they're waiting for.","\"Waiting for stability to automate is like waiting to be less tired to sleep.\""],
+["Worried the build will take too long","Fear of a long, drawn-out implementation process.","Give a specific, short timeline for the first workflow.","\"Most single workflows go from kickoff to live in 5-7 business days.\""],
+["Concerned about who owns the workflow after the project ends","Fear of being dependent on the provider forever.","Clarify ownership and handover process upfront.","\"You own everything at handover: the workflow, the docs, the credentials.\""],
+["Doesn't trust online reviews/testimonials","General skepticism of marketing proof.","Offer to connect them directly with a past client for a reference call.","\"Don't trust my testimonials. Talk to the client directly, here's their info (with permission).\""],
+["Worried competitors will copy the automation","Fear that automating removes competitive advantage once copied.","Emphasize the compounding advantage of being first and iterating faster.","\"By the time they copy this, you'll be three workflows ahead.\""],
+["Believes their process is 'too manual to automate'","Assumes complexity or nuance can't be systemized.","Break the process into discrete steps to show where automation fits.","\"Every 'too manual' process is just steps no one's mapped yet. Let's map yours.\""],
+["Worried the AI will make mistakes with customers","Fear of reputational damage from AI errors.","Show human-in-the-loop safeguards and escalation paths.","\"The AI handles the repetitive 80%. A human still reviews anything sensitive.\""],
+["Doesn't see themselves as 'tech-forward'","Self-identity mismatch with adopting new technology.","Normalize automation as a business decision, not a technical identity.","\"You don't have to be 'a tech person' to run a business that uses good tools.\""],
+["Wants proof it will work for their exact tool stack","Fear of compatibility issues with niche software.","Confirm integration compatibility during a free discovery call.","\"Send me your exact stack. I'll tell you honestly if it's a fit before you pay anything.\""],
+["Concerned about losing control over the process","Fear of automation running unchecked.","Show approval steps and manual override points built into the workflow.","\"You stay in control. This workflow pauses for your approval at the exact step you choose.\""],
+["Thinks free tools/templates are 'good enough'","Underestimates the customization needed for their specific process.","Show the gap between generic templates and a custom-mapped workflow.","\"Free templates solve someone else's problem. Yours needs 3 changes they don't cover.\""],
+["Worried about the learning curve for their team","Fear that the team won't adopt or use the new system.","Include training and simple documentation in the delivery.","\"Your team gets a 10-minute walkthrough video, not a technical manual.\""],
+["Doesn't want to be sold to","General resistance to sales pressure.","Lead with free value and education before any pitch.","\"No pitch here. Just the exact workflow, free, if you want it.\""],
+["Wants to think about it","Genuine hesitation or a polite deflection.","Give a specific, low-pressure follow-up timeline.","\"Totally fair. I'll follow up in a week, no pressure either way.\""],
+["Concerned about currency/payment terms","Logistics friction around international payments or invoicing.","Offer flexible payment options and clarify terms upfront.","\"Here are the 3 ways clients typically pay, pick whichever is easiest.\""],
+["Doesn't believe results are typical","Skeptical that case studies are cherry-picked outliers.","Share a range of results, including modest ones, for credibility.","\"Not every client gets a 10x result. Most get their weekends back. That's the real win.\""],
+["Worried this is a 'trend' that will fade","Belief automation/AI is hype that will pass.","Reframe automation as infrastructure, not a passing trend.","\"Email automation was 'a trend' in 2005 too. It's just how business works now.\""],
+["Needs internal IT sign-off","Organizational process requiring technical vetting.","Provide a technical brief IT can review quickly.","\"Here's the technical overview your IT team needs to sign off fast.\""],
+["Unsure if this is the right time in the fiscal year","Budget cycle timing concerns.","Offer to start scoping now, begin building at the start of next budget cycle.","\"We can scope it now and flip the switch the day your new budget opens.\""],
+["Worried it won't integrate with their CRM specifically","Fear their specific CRM isn't supported.","Confirm CRM-specific integration examples.","\"I've built this exact flow inside [their CRM] before, here's what it looked like.\""],
+["Doesn't want to commit without a guarantee","Wants downside protection before paying.","Offer a satisfaction guarantee or milestone-based payment.","\"If the pilot workflow doesn't save you the time promised, you don't pay for phase two.\""],
+["Concerned the provider won't understand their niche industry","Fear of a generic solution mismatched to industry nuance.","Share niche-specific case studies or ask detailed discovery questions.","\"Tell me your 3 weirdest process quirks. I've probably automated something similar.\""],
+["Worried about downtime during implementation","Fear that switching to automation disrupts current operations.","Explain parallel-run/testing period before fully switching over.","\"Old process stays live until the new one's tested and proven. Zero downtime.\""],
+["Doesn't know what questions to even ask","Lacks the vocabulary/framework to evaluate the offer.","Provide a simple discovery framework or checklist.","\"Here are the 5 questions you should ask any automation provider, including me.\""],
+["Believes automation removes flexibility","Fear that rigid workflows can't handle exceptions.","Show conditional logic and human-override branches.","\"Good automation handles the 90% standard case and hands off the 10% exception to a human.\""],
+["Concerned about cost creeping up over time","Fear of scope creep or hidden upsells.","Give a clear fixed-scope quote and flag any future add-ons transparently.","\"Fixed price, fixed scope. Anything beyond that gets quoted separately, always upfront.\""],
+["Worried the team won't trust an AI-generated response","Fear customers will detect and dislike AI interactions.","Show examples of natural, well-tuned AI responses in context.","\"Most customers can't tell. Here's an actual transcript, see for yourself.\""],
+["Doesn't see clear next steps","Confusion about how to actually start the process.","Give one specific, simple next action.","\"One next step: 20-minute call, no obligation. Here's the link.\""],
+["Worried about losing data if automation fails","Fear of data loss during a workflow error.","Explain backup, logging, and error-handling design.","\"Every workflow logs and backs up data at each step, nothing silently disappears.\""],
+["Concerned this is 'just for tech companies'","Belief automation only fits SaaS/tech-native businesses.","Share non-tech industry examples (real estate, healthcare, construction).","\"This exact workflow runs inside a plumbing company right now.\""],
+["Doesn't want to change their current workflow habits","Comfort with the existing (inefficient) process.","Show that automation runs in the background without changing daily habits.","\"You keep working exactly how you already do. The automation just removes the boring part.\""],
+["Wants a written proposal before deciding","Standard procurement/documentation requirement.","Provide a clear, concise written proposal quickly.","\"Proposal in your inbox within 24 hours of our call, no delay.\""],
+["Worried the automation will feel 'robotic' to customers","Concern about tone and brand voice mismatch.","Show brand-voice customization in AI responses.","\"The AI is trained on your tone, not a generic robotic script.\""],
+["Concerned about ongoing support responsiveness","Fear of being left alone if something breaks post-launch.","Clarify support SLAs and response times.","\"Here's exactly how fast I respond if something breaks, in writing.\""],
+["Doesn't believe the timeline is realistic","Skepticism about fast delivery claims.","Break the timeline into concrete weekly milestones.","\"Week 1: mapping. Week 2: build. Week 3: test and launch. Here's the exact plan.\""],
+["Worried this will expose inefficiencies to leadership","Fear of personal blame for prior manual processes.","Frame automation as forward-looking improvement, not a critique of the past.","\"This isn't about what wasn't working. It's about what's possible next.\""],
+["Concerned about training time for new hires","Fear automation adds onboarding complexity for future staff.","Show that automated systems are usually easier to train on than manual processes.","\"New hires ramp up faster with a documented automated process than a tribal-knowledge one.\""],
+["Doesn't see a clear owner internally for the project","Organizational ambiguity about who manages the automation.","Suggest a simple internal point of contact structure.","\"You just need one point of contact on your side, doesn't need to be technical.\""],
+["Worried it will look bad if it doesn't work","Personal/professional risk of championing a failed initiative.","Offer a low-risk pilot to de-risk their internal reputation.","\"Start small enough that if it doesn't work, it cost you an afternoon, not your reputation.\""],
+["Concerned about currency of technology (will it be outdated soon)","Fear of investing in soon-to-be-obsolete tools.","Explain that workflows are platform-agnostic and adaptable.","\"The logic we build outlives any specific tool. We just adjust the plumbing if tools change.\""],
+["Doesn't want to sign anything without legal review","Standard corporate procurement friction.","Offer a simple, short-form agreement lawyers can review quickly.","\"One-page agreement, plain language, your legal team can turn it around fast.\""],
+["Worried the AI agent could say something off-brand","Reputational risk concern specific to AI chat/voice agents.","Show guardrails, approved response scope, and escalation triggers.","\"The AI only responds within an approved scope. Anything outside it escalates to a human.\""],
+["Concerned this will just create a new set of problems to manage","Fear of trading one form of complexity for another.","Emphasize the maintenance-light design and monitoring included.","\"The goal is fewer things to manage, not new ones. That's why monitoring is built in.\""],
+["Doesn't understand the pricing model","Confusion between one-time build cost vs. ongoing platform cost.","Break down pricing into build cost + monthly platform/maintenance cost clearly.","\"Two numbers only: what it costs to build, and what it costs to run monthly.\""],
+["Worried competitors already have a head start","Fear of being too late to catch up.","Reframe: most competitors haven't automated yet, so it's still an advantage window.","\"Most of your competitors haven't touched this yet. The window's still open.\""],
+["Concerned this requires too much of their own technical input","Fear of needing to manage APIs, code, or configuration themselves.","Clarify the fully done-for-you nature of the build.","\"You bring the process knowledge. I handle every technical piece.\""],
+["Doesn't want to lose customization ability later","Fear of being stuck with a rigid, unchangeable system.","Show how workflows can be updated and adjusted post-launch.","\"This isn't set in stone. We can adjust logic anytime your process changes.\""],
+["Worried this is overkill for their business size","Belief automation is only worth it at larger scale.","Show a small-scale ROI example matching their size.","\"Even a 2-person business saves 5+ hours a week on this one workflow.\""],
+["Concerned about losing the human element in sales outreach","Fear that automated outreach feels cold or spammy.","Show personalized, AI-assisted (not purely templated) outreach examples.","\"The AI personalizes every message using real data, it's not a mail-merge blast.\""],
+["Doesn't want to be the first to try something new internally","Risk-aversion tied to being the internal pioneer.","Share proof that similar businesses have already succeeded with it.","\"You wouldn't be the guinea pig. Here are 3 businesses like yours already running this.\""],
+["Worried about the provider disappearing after payment","Fear of being ghosted post-purchase.","Show your ongoing presence: content, support history, community proof.","\"I post daily and take support seriously, here's proof I'm not disappearing after the invoice.\""],
+["Concerned this locks them into one automation platform forever","Fear of platform dependency long-term.","Explain workflow logic is portable between platforms if needed.","\"If you ever want to switch platforms, the logic moves with you, it's not locked in.\""],
+["Doesn't see how this connects to their actual bottleneck","Unclear on relevance to their specific pain point.","Ask discovery questions to map automation directly to their stated bottleneck.","\"Tell me your single biggest bottleneck this month. Let's map the automation to that exact thing.\""],
+["Worried the ROI takes too long to materialize","Fear of a long payback period.","Show fast, near-immediate wins from the first workflow.","\"Most clients see the time saved in the very first week it's live.\""],
+["Concerned about compliance with industry-specific regulation","Regulatory risk in fields like healthcare, finance, insurance.","Reference relevant compliance frameworks and how the workflow respects them.","\"Here's how this workflow is built with [regulation] in mind from day one.\""],
+["Doesn't trust that 'automation' isn't just outsourced manual labor rebranded","Skepticism about what's actually automated vs. hidden human labor.","Show the actual workflow logic transparently.","\"Here's the literal workflow diagram, no hidden human doing it behind the curtain.\""],
+["Worried it will take too much of their team's time to set up","Fear that onboarding burdens an already busy team.","Clarify minimal time commitment required from their side.","\"Your team's total time investment: one 30-minute discovery call.\""],
+["Concerned this is a solution looking for a problem","Skepticism that automation is being oversold as a universal fix.","Anchor the pitch to one specific, named problem, not automation in general.","\"I'm not selling automation. I'm selling the end of your Sunday-night invoice chasing.\""],
+["Doesn't want to deal with a freelancer vs. an agency","Preference for perceived stability of a larger provider.","Show process, systems, and reliability signals that de-risk working with an individual.","\"Here's my documented process and support system, built so nothing depends on luck.\""],
+["Worried this won't work with their specific email/CRM combo","Fear of a niche software compatibility gap.","Offer a quick compatibility check before any commitment.","\"Send me your exact tool names. I'll tell you honestly within a day if it's a fit.\""],
+["Concerned about losing institutional knowledge if a process changes","Fear that automating removes flexibility built from years of tribal knowledge.","Show that automation documents and preserves that knowledge, rather than erasing it.","\"Automation doesn't erase your team's expertise. It writes it down and runs it consistently.\""],
+["Doesn't see themselves needing 'AI', just 'automation'","Semantic resistance to the AI label specifically.","Separate the AI-agent components from simple rule-based automation where relevant.","\"Not everything here is 'AI'. Some of it is just simple, reliable if-this-then-that logic.\""],
+["Worried this adds another vendor relationship to manage","Fatigue from managing too many existing vendor relationships.","Position yourself as reducing vendor complexity by connecting existing tools, not adding a new silo.","\"This connects the tools you already pay for. It's not one more subscription to manage.\""],
+["Concerned this won't scale internationally (currency, language, time zone)","Fear of a solution that only works for a single-market business.","Show multi-language, multi-timezone, multi-currency handling capability.","\"This workflow already handles 3 languages and 4 time zones for one client. Yours is covered.\""],
+["Doesn't want to disrupt a busy season to implement","Timing concern about disrupting peak operations.","Offer to build during a slower period and launch right before peak season.","\"We build now, quietly, and flip it on right before your busy season starts.\""],
+["Worried the AI won't handle edge cases well","Concern about non-standard scenarios breaking the automation.","Show fallback logic and human escalation for edge cases.","\"The AI handles the common cases. Anything unusual gets flagged straight to a human.\""],
+["Concerned this is a one-person point of failure (you)","Fear of dependency on a single freelancer without backup.","Explain documentation and handover processes that protect them if you're unavailable.","\"Everything is documented so your business isn't dependent on me answering my phone.\""],
+["Doesn't want to pay before seeing results","Wants proof before financial commitment.","Offer a results-based or milestone payment structure.","\"Pay half at kickoff, half when the workflow is live and working exactly as scoped.\""]
+];
+
+/* ================= SECTION 7: DEMOGRAPHICS ================= */
+const DEMOGRAPHICS = [
+{trait:"Age",note:"Most B2B automation buyers are 30-55. Founders/CEOs skew 35-50; ops/marketing managers often 28-40. Content tone should read as competent peer, not either overly casual (Gen-Z slang) or overly corporate."},
+{trait:"Gender",note:"B2B automation buying is fairly balanced across gender; avoid gendered assumptions in copy. Speak to role and responsibility (owner, manager, founder) rather than demographic stereotypes."},
+{trait:"Income / Revenue Bracket",note:"Personal income of decision makers is less relevant than company revenue. Segment content by company revenue band ($0-500k, $500k-2M, $2M-10M, $10M+) since pain points and budget authority shift sharply by band."},
+{trait:"Education",note:"Often bachelor's degree or self-made entrepreneurial background. Avoid academic jargon; favor plain, direct, results-oriented language over theory."},
+{trait:"Location",note:"LinkedIn automation buyers are global but concentrated in US, UK, Canada, Australia, and increasingly the Gulf and Southeast Asia. Time-zone-aware posting and currency-neutral examples (or multiple currencies) widen reach."},
+{trait:"Industry",note:"Agencies, SaaS, real estate, insurance, healthcare clinics, and professional services are the highest-intent buyers for automation because their margins are directly tied to labor hours."},
+{trait:"Company Size",note:"Sweet spot for most independent automation specialists is 2-50 employees: big enough to feel the pain, small enough to decide fast without procurement bureaucracy."},
+{trait:"Revenue",note:"$250k-$5M annual revenue businesses tend to have the clearest ROI case: enough complexity to have real inefficiency, not yet enough scale to have an internal ops/dev team."},
+{trait:"Experience Level of Buyer",note:"First-time founders often need more education content (what automation even is); repeat founders/operators respond better to direct ROI and case studies."},
+{trait:"Technology Maturity",note:"Segment into 'automation-curious' (needs education), 'automation-aware' (needs comparison/proof), and 'automation-native' (needs advanced AI agent content, not basics)."},
+{trait:"Buying Power",note:"Decision makers with direct budget authority (owners, founders) convert faster than those needing multi-level approval (mid-level managers in larger orgs) — tailor CTA friction accordingly."},
+{trait:"Decision Authority",note:"Identify whether your LinkedIn audience member is the decision maker, an influencer (recommends but doesn't sign off), or an end user (uses it but doesn't buy it) — write different CTAs for each."}
+];
+
+/* ================= SECTION 8: PSYCHOGRAPHICS ================= */
+const PSYCHOGRAPHICS = [
+{trait:"Values",note:"Efficiency, autonomy, growth, reliability, being seen as forward-thinking rather than behind the curve."},
+{trait:"Lifestyle",note:"Busy, always-on, juggling strategic work with operational firefighting; values anything that removes decision load."},
+{trait:"Motivations",note:"Wanting to prove the business can run without them personally; wanting more time for family, health, or bigger strategic bets."},
+{trait:"Beliefs",note:"Believes systems beat hustle long-term, but may not yet believe automation is accessible or affordable for a business their size."},
+{trait:"Identity",note:"Wants to be seen as the modern, efficient, forward-thinking operator, not the person still doing things 'the old way'."},
+{trait:"Habits",note:"Scrolls LinkedIn during commute, lunch, or late evening; consumes short, scannable content; saves posts for 'later' more than commenting."},
+{trait:"Dreams",note:"A business that generates revenue and runs well without requiring their constant hands-on involvement."},
+{trait:"Goals",note:"Hit next revenue milestone, reduce personal working hours, build something that could eventually be sold or scaled."},
+{trait:"Fears",note:"Being the bottleneck, being replaced by a competitor who moved faster, wasting money on tools that don't get used."},
+{trait:"Personality",note:"Often pragmatic and results-driven; skeptical of hype but receptive to specific, provable claims."},
+{trait:"Interests",note:"Business growth content, productivity systems, case studies of peers, practical AI use cases (not sci-fi AI content)."},
+{trait:"Mindset",note:"Solution-oriented but time-starved — wants the shortest path from 'problem named' to 'problem solved', not a long educational journey."}
+];
+
+/* ================= SECTION 9: EMOTIONAL TRIGGERS ================= */
+const TRIGGERS = [
+{trigger:"Fear",use:"Highlight the cost of inaction or falling behind competitors.",example:"\"While you're manually following up, your competitor's AI already replied.\""},
+{trigger:"Greed",use:"Highlight upside — more revenue, more margin, more capacity — from the same effort.",example:"\"Same team. Same hours. 30% more deals closed.\""},
+{trigger:"Hope",use:"Paint a believable, near-future picture of relief and improvement.",example:"\"Imagine Monday mornings without a backlog of manual follow-ups waiting for you.\""},
+{trigger:"Security",use:"Emphasize stability, reliability, and reduced risk of things falling through the cracks.",example:"\"Nothing slips through the cracks when the system, not memory, tracks it.\""},
+{trigger:"Freedom",use:"Emphasize independence from being needed everywhere at once.",example:"\"Take the day off. The workflow doesn't need a day off.\""},
+{trigger:"Convenience",use:"Emphasize removing friction and effort from an existing process.",example:"\"One less thing on your plate, permanently.\""},
+{trigger:"Recognition",use:"Emphasize being seen as innovative, ahead of the curve, admired by peers.",example:"\"The agency owner everyone asks 'how are you doing so much with so few people?'\""},
+{trigger:"Belonging",use:"Emphasize joining a group of forward-thinking peers already automating.",example:"\"Join the agencies already automating their onboarding this quarter.\""},
+{trigger:"Achievement",use:"Emphasize measurable wins and milestones unlocked by automation.",example:"\"Crossed 1,000 automated leads processed this month. Zero manual entry.\""},
+{trigger:"Status",use:"Emphasize identity elevation from being 'the automated one'.",example:"\"Being automated isn't a nice-to-have anymore. It's the new baseline for serious operators.\""},
+{trigger:"Curiosity",use:"Open an information gap the reader wants closed.",example:"\"There's one workflow every agency should build before any other. It's not what you think.\""},
+{trigger:"Urgency",use:"Tie a deadline or limited window to taking action now.",example:"\"Every week without this workflow is another week of leads slipping through.\""},
+{trigger:"Scarcity",use:"Emphasize limited slots, limited time, or limited access.",example:"\"Only 2 build slots left this month.\""},
+{trigger:"Relief",use:"Emphasize the exhale after a burden is lifted.",example:"\"The first Monday after this went live, there was nothing to catch up on.\""},
+{trigger:"Confidence",use:"Emphasize certainty and competence in the outcome.",example:"\"You'll know exactly where every lead is, every time, without checking.\""}
+];
+
+/* ================= SECTION 10: LINKEDIN COPYWRITING FORMULAS ================= */
+const FORMULAS = [
+{name:"AIDA",structure:"Attention → Interest → Desire → Action",automationExample:"Attention: \"Your CRM has a $4k/month leak.\" Interest: explain the leaky follow-up process. Desire: show the automated fix and result. Action: \"Comment 'LEAK' for the audit.\""},
+{name:"PAS (Problem-Agitate-Solve)",structure:"Problem → Agitate → Solve",automationExample:"Problem: leads go cold after 24 hours. Agitate: that's 20-30% of pipeline quietly lost every month. Solve: instant lead-response automation."},
+{name:"BAB (Before-After-Bridge)",structure:"Before → After → Bridge",automationExample:"Before: reps spend 8 hours/week on CRM entry. After: reps spend 0 hours, selling instead. Bridge: the auto-logging workflow that connects the two."},
+{name:"4 Ps (Picture-Promise-Prove-Push)",structure:"Picture → Promise → Prove → Push",automationExample:"Picture a founder with an empty inbox by 9am. Promise instant response automation. Prove with a client result. Push with a clear CTA to book a call."},
+{name:"QUEST (Qualify-Understand-Educate-Stimulate-Transition)",structure:"Qualify → Understand → Educate → Stimulate → Transition",automationExample:"Qualify: 'if you run a 5-20 person agency...' Understand: name the exact bottleneck. Educate: explain the automation category. Stimulate: show the result. Transition: CTA to book."},
+{name:"STAR (Situation-Task-Action-Result)",structure:"Situation → Task → Action → Result",automationExample:"Situation: a clinic missing 30% of appointment confirmations. Task: reduce no-shows. Action: built an automated reminder workflow. Result: no-show rate cut by half."},
+{name:"FAB (Feature-Advantage-Benefit)",structure:"Feature → Advantage → Benefit",automationExample:"Feature: AI lead scoring. Advantage: reps only call sales-ready leads. Benefit: more closed deals with the same team."},
+{name:"Problem-Solution",structure:"Name the problem → Present the fix directly",automationExample:"\"Manual invoice chasing costs you cash flow predictability. Automated invoicing and reminders fix that in a week.\""},
+{name:"Story Selling",structure:"Character → Struggle → Turning point → Resolution",automationExample:"\"Sarah ran a 6-person agency, drowning in client reporting every Friday. One workflow later, reporting takes 4 minutes, not 4 hours.\""},
+{name:"Authority Positioning",structure:"Credibility marker → Insight → Proof",automationExample:"\"After 120+ automation builds, here's the #1 mistake agency owners make with lead routing — and how to fix it.\""},
+{name:"Contrarian Take",structure:"State the common belief → Challenge it → Explain why",automationExample:"\"Everyone says 'hire more people to scale.' Wrong. Hire fewer, automate more, and margin goes up, not down.\""},
+{name:"Curiosity Gap",structure:"Tease a specific, un-obvious insight without revealing it",automationExample:"\"There's one n8n workflow that pays for itself in under a week. It's not the one you'd guess.\""},
+{name:"Data-Driven",structure:"Lead with a specific, credible number, then explain it",automationExample:"\"47 seconds. That's the new average lead response time after automating intake. It used to be 4.2 hours.\""}
+];
+
+/* ================= SECTION 14: BUYER PERSONALITY TYPES ================= */
+const PERSONALITY_TYPES = [
+{type:"Analytical",comm:"Data, logic, detailed specifics — dislikes vague claims or hype.",buying:"Slow, research-heavy, wants proof and comparisons before deciding.",speed:"Slow to medium — needs time to validate the numbers.",content:"Case studies, ROI breakdowns, technical comparisons, data-driven posts.",angle:"Lead with exact numbers, methodology, and a clear before/after metric."},
+{type:"Driver",comm:"Direct, brief, results-focused — dislikes long explanations.",buying:"Fast, decisive, wants the bottom line and the fastest path to results.",speed:"Fast — decides quickly once the value is clear.",content:"Short, punchy posts with a clear result and a direct CTA.",angle:"Lead with the outcome first, skip the backstory, give one clear next step."},
+{type:"Expressive",comm:"Enthusiastic, story-driven, relationship-oriented — responds to vision and energy.",buying:"Emotionally driven, influenced by excitement and social proof.",speed:"Medium — decides based on feeling confident and excited, not just logic.",content:"Story-driven posts, bold vision statements, energetic before/afters.",angle:"Paint the exciting future state; use enthusiastic, vivid language."},
+{type:"Amiable",comm:"Warm, relationship-first, dislikes pressure or aggressive pitching.",buying:"Cautious, values trust and relationship before committing.",speed:"Slow — needs reassurance and rapport before deciding.",content:"Warm, low-pressure, testimonial-heavy, personal-story content.",angle:"Build trust over multiple touchpoints; avoid hard urgency or pressure tactics."}
+];
+
+/* ================= SECTION 15: COLOR PSYCHOLOGY ================= */
+const COLORS = [
+{color:"Blue",meaning:"Trust, stability, professionalism",bestFor:"Finance, SaaS, corporate B2B branding, CRM/tech dashboards"},
+{color:"Orange",meaning:"Energy, urgency, action, warmth",bestFor:"Automation/tech brands wanting to feel energetic rather than corporate-cold; strong CTA color"},
+{color:"Green",meaning:"Growth, money, health, 'go' signal",bestFor:"Financial results, ROI callouts, healthcare, sustainability messaging"},
+{color:"Black / Charcoal",meaning:"Premium, authority, sophistication, technical depth",bestFor:"High-ticket consulting positioning, technical/engineering credibility"},
+{color:"Teal / Cyan",meaning:"Clarity, innovation, calm technology, 'flow'",bestFor:"Automation/workflow visuals — evokes systems, data flow, and calm efficiency"},
+{color:"Red",meaning:"Urgency, alert, importance, passion",bestFor:"Limited-time offers, warnings about cost of inaction, scarcity callouts"},
+{color:"Gold / Amber",meaning:"Luxury, premium value, achievement",bestFor:"High-ticket offers, case study wins, premium positioning"},
+{color:"White / Cream",meaning:"Simplicity, clarity, trustworthiness, space to breathe",bestFor:"Clean B2B SaaS decks, minimalist authority positioning"},
+{color:"Purple",meaning:"Innovation, creativity, premium technology (often used by AI brands)",bestFor:"AI/automation branding wanting to feel cutting-edge and premium"},
+{color:"Gray",meaning:"Neutral, balanced, corporate, understated",bestFor:"Backgrounds and supporting UI so accent colors carry the emphasis"}
+];
+
+/* ================= SECTION 13: CONTENT IDEA GENERATOR ================= */
+const CONTENT_IDEAS = [
+["Marketing Agencies","Manual client reporting eats billable hours","Exhaustion","Automated reporting dashboard","I stopped building reports by hand. Here's what replaced it.","Agency owner spent every Friday building decks manually until one workflow ended it","Comment 'REPORTS' for the template","Automated Client Reporting Build"],
+["SaaS Companies","Onboarding drop-off from manual setup steps","Frustration","Automated onboarding sequence","73% of your churn happens in week one. Here's why.","A SaaS founder found half of trial users never finished setup — automation fixed it","DM 'ONBOARD' for the flow","Automated User Onboarding Workflow"],
+["Real Estate Companies","Leads go cold before agent follow-up","Regret","Instant lead response automation","The buyer didn't ghost you. They just heard back from someone else first.","An agent lost a $12k commission to a 40-minute response delay","Comment 'SPEED' for the fix","Real Estate Lead Response System"],
+["Insurance Agencies","Renewal reminders tracked in spreadsheets","Anxiety","Automated renewal reminder workflow","How many renewals slipped through a spreadsheet last quarter?","An agency recovered 18 renewals in one quarter after automating reminders","Comment 'RENEWALS' for the workflow","Automated Renewal Reminder System"],
+["Healthcare Clinics","No-shows from manual reminder calls","Overwhelm","Automated appointment reminder system","No-shows aren't a patient problem. They're a reminder problem.","A clinic cut no-shows by 40% switching from phone calls to automated reminders","DM 'REMINDERS' for the setup","Automated Patient Reminder Workflow"],
+["Ecommerce Businesses","Abandoned carts never followed up beyond one email","Lost revenue frustration","Multi-step cart recovery automation","You're leaving recoverable revenue sitting in abandoned carts right now.","A store recovered $8,400 in one month from a 3-email automated sequence","Comment 'CART' for the sequence","Abandoned Cart Recovery Automation"],
+["Recruiters","Candidates ghost due to slow scheduling","Lost placements","Automated interview scheduling","You didn't lose that candidate to a competitor. You lost them to your scheduling process.","A recruiter cut time-to-schedule from 3 days to 3 hours","DM 'SCHEDULE' for the flow","Automated Interview Scheduler"],
+["HR Teams","Same policy questions asked repeatedly","Fatigue","AI HR policy assistant","HR answered the same PTO question 40 times this month. An AI agent could answer all 40.","An HR team freed up 6 hours/week with a policy chatbot","Comment 'HR BOT' for details","AI Policy Assistant Build"],
+["Sales Teams","Reps spend hours on CRM data entry","Resentment","Auto-logging CRM workflow","I gave a sales team back 400 hours a year. Here's how.","A 10-person sales team recovered a full workday per rep monthly","DM 'CRM' for the workflow","CRM Auto-Logging Automation"],
+["Operations Managers","Manually chasing status updates","Burnout","Automated status update workflow","Stop chasing status updates. Let the system report back to you.","An ops manager stopped sending 20 daily check-in messages after automating updates","Comment 'STATUS' for the build","Automated Status Reporting Workflow"],
+["Coaches","Manual client onboarding and scheduling","Overwhelm","Automated client onboarding + scheduling flow","Your onboarding shouldn't take longer than your actual coaching call.","A coach automated intake forms, contracts, and scheduling into one flow","DM 'COACH FLOW' for the template","Coaching Client Onboarding Automation"],
+["Consultants","Proposal creation takes hours per prospect","Time pressure","AI-assisted proposal generation workflow","I used to spend 3 hours on every proposal. Now it's 12 minutes.","A consultant cut proposal turnaround from days to minutes with an AI-assisted workflow","Comment 'PROPOSAL' for the system","AI Proposal Generator Workflow"],
+["Small Business Owners","Wearing every hat, no time to delegate","Exhaustion","Core task automation audit","What would you do with 10 extra hours a week?","A small business owner automated invoicing and scheduling, freeing an entire day weekly","DM 'AUDIT' for a free breakdown","Small Business Time Audit + Automation Plan"],
+["Enterprise Decision Makers","Disconnected systems causing data silos","Frustration with inefficiency at scale","Cross-platform data sync automation","Your tools don't talk to each other. That's costing you more than you think.","An enterprise team eliminated manual reconciliation between 4 platforms","Comment 'SYNC' for the architecture","Enterprise Data Sync Automation"]
+];
+
+/* ================= SECTION 19: LINKEDIN POST CHECKLIST ================= */
+const CHECKLIST = [
+"Hook stops the scroll in the first line — no warm-up sentence",
+"One clear idea per post — not three ideas competing for attention",
+"Value is specific: a number, a workflow name, a concrete result",
+"A short story or real example grounds the abstract claim",
+"Names the pain point in language the reader would use themselves",
+"Names the desire/outcome the reader actually wants",
+"Includes at least one trust signal: proof, specificity, or transparency",
+"Ends with exactly one clear CTA — not two competing asks",
+"Formatted in short lines/paragraphs for mobile scanning",
+"Uses 3-5 relevant hashtags, not 15",
+"Read aloud once for rhythm and readability before posting",
+"No jargon that a non-technical business owner wouldn't understand"
+];
+
+/* ================= SECTION 20: DAILY CONTENT WORKFLOW ================= */
+const WORKFLOW_STEPS = [
+{title:"Morning: Scan for signal",desc:"Spend 10 minutes scanning industry news, client conversations, and DMs for a real pain point or win worth writing about today."},
+{title:"Research",desc:"Pull one concrete number, client result, or example to anchor the post in something specific and provable."},
+{title:"Hook selection",desc:"Choose or adapt a hook from the Hook Library matched to today's awareness stage and emotional trigger."},
+{title:"Writing",desc:"Draft using a formula (PAS, BAB, AIDA) — one idea, one story or proof point, one CTA."},
+{title:"Editing",desc:"Cut every sentence that doesn't earn its place; shorten lines for mobile; read aloud for rhythm."},
+{title:"Posting",desc:"Post at a consistent time your audience is active; avoid posting and immediately disappearing."},
+{title:"Engagement",desc:"Reply to every comment within the first hour — this is what the algorithm and relationship-building both reward."},
+{title:"Analytics",desc:"Check which line caused drop-off, which CTA got replies, and note it for tomorrow's post."},
+{title:"Repurposing",desc:"Turn today's post into a carousel, a comment-bait follow-up, or a DM sequence starter for next week."}
+];
+
+/* ================= SECTION 11: HOOK LIBRARY ================= */
+const HOOKS = [
+["Fear","Your competitors are already responding to leads in 60 seconds. You're still checking email at 9am."],
+["Fear","3 signs your business is about to get automated out of the market."],
+["Fear","The manual process you're proud of is quietly costing you six figures a year."],
+["Fear","Every hour your team spends on data entry is an hour your competitor spends closing deals."],
+["Fear","If your best employee quit tomorrow, would your business survive the week?"],
+["Fear","You're one missed follow-up away from losing your biggest client."],
+["Fear","The gap between automated agencies and manual ones is about to become impossible to close."],
+["Fear","Your CRM isn't the problem. Your lack of a system around it is."],
+["Fear","While you slept, your competitor's AI agent answered 40 leads. Did yours?"],
+["Fear","This is the exact mistake that's quietly bleeding your agency's margin dry."],
+["Fear","In 12 months, 'we do it manually' won't be a selling point. It'll be a red flag."],
+["Fear","Nobody tells you this, but slow follow-up is the #1 silent killer of B2B pipelines."],
+["Fear","The businesses that don't automate this year won't be around to complain about AI next year."],
+["Fear","Your team isn't understaffed. Your process is undesigned."],
+["Fear","You wouldn't run a factory without machines. Why are you running a business without automation?"],
+["Curiosity","There's one automation every agency owner builds wrong. It's not the one you think."],
+["Curiosity","The $400/month tool that quietly replaced a $60,000/year hire."],
+["Curiosity","I fired my VA. An automation replaced her in 4 hours."],
+["Curiosity","This one workflow pays for itself in under a week. Almost no one builds it first."],
+["Curiosity","The automation mistake that's costing agencies six figures a year, and it's not what you'd guess."],
+["Curiosity","There's a 3-line workflow doing the job of an entire ops hire."],
+["Curiosity","Most people automate the wrong step first. Here's the one that actually matters."],
+["Curiosity","The reason your automation isn't saving you time has nothing to do with the tool."],
+["Curiosity","One Slack message triggered $40,000 in recovered revenue. Here's how."],
+["Curiosity","This client swore automation wouldn't work for their industry. Then this happened."],
+["Curiosity","The workflow I almost didn't build ended up being the most requested one I've made."],
+["Curiosity","Everyone automates follow-up. Almost no one automates this."],
+["Curiosity","There's a reason I stopped giving clients 3 pricing options."],
+["Curiosity","The AI agent that quietly outperformed a $70k/year hire in its first month."],
+["Curiosity","What happens when you let an AI agent handle your DMs for a week?"],
+["Contrarian","Everyone says 'hire more people to scale.' Wrong. Automate more, hire less, and margin goes up."],
+["Contrarian","Stop hiring a VA to do a task a workflow can do for $30/month."],
+["Contrarian","More leads won't fix your business. Your follow-up system will."],
+["Contrarian","You don't need more hours in the day. You need fewer manual tasks in it."],
+["Contrarian","Automation isn't about replacing your team. It's about giving them their actual job back."],
+["Contrarian","The best agencies aren't the biggest. They're the most automated."],
+["Contrarian","Your 'personal touch' isn't personal if it's slow and inconsistent."],
+["Contrarian","A CRM without automation is just an expensive spreadsheet."],
+["Contrarian","'We're too small to automate' is the reason small businesses stay small."],
+["Contrarian","Scaling shouldn't mean hiring your way into more chaos."],
+["Contrarian","Free templates solve someone else's problem. Yours needs 3 changes they don't cover."],
+["Contrarian","You don't need to learn automation. You need someone who already has."],
+["Contrarian","The fanciest CRM in the world does nothing if no one automates the follow-up."],
+["Contrarian","Busy isn't the same as productive. Most 'busy' is just unautomated."],
+["Contrarian","AI isn't coming for your job. Manual data entry is what's actually disappearing."],
+["Data","4.2 hours to 47 seconds. Here's the exact workflow that made the difference."],
+["Data","This workflow captures 95% of leads instantly. What about your other 5%?"],
+["Data","This automation gave a founder back 11 hours a week."],
+["Data","One client recovered $8,400 in one month from a single 3-email automation."],
+["Data","This agency cut client onboarding from 2 weeks to 2 days."],
+["Data","400 hours a year. That's what this one workflow gave back to a 10-person sales team."],
+["Data","No-shows dropped 40% after switching from phone calls to automated reminders."],
+["Data","200 resumes screened in 20 minutes. Here's the exact automation."],
+["Data","A $4,200/month ops hire, replaced by a $400/month automation stack. Same output."],
+["Data","This clinic cut intake admin time by 6 hours a week with one workflow."],
+["Data","18 renewals recovered in one quarter after automating reminders."],
+["Data","One workflow processed 1,000 leads with zero manual entry."],
+["Data","Reporting used to take 5 hours. Now it takes 4 minutes."],
+["Data","This agency's response time dropped from 4 hours to under a minute."],
+["Data","73% of trial users never finished onboarding. Automation fixed that in a week."],
+["Story","Sarah ran a 6-person agency, drowning in Friday client reports. One workflow changed that."],
+["Story","A founder hadn't taken a Saturday off in 8 months. Then he automated one process."],
+["Story","This recruiter almost lost her best client over a scheduling delay. Here's what fixed it."],
+["Story","A real estate agent lost a $12k commission to a 40-minute response delay."],
+["Story","An HR manager answered the same question 40 times in one month. An AI agent ended that."],
+["Story","This clinic's front desk was drowning in phone calls. Automation gave them their day back."],
+["Story","A consultant used to spend 3 hours per proposal. Now it takes 12 minutes."],
+["Story","One agency owner stopped answering client emails at 11pm after this workflow went live."],
+["Story","A sales manager watched his team lose deals to slow follow-up, until this changed."],
+["Story","This founder thought automation was 'for bigger companies'. Then he saw the ROI."],
+["Story","A 4-person team automated inventory tracking and stopped losing sales to stockouts."],
+["Story","An agency owner mapped their entire onboarding on a whiteboard. Then automated every step."],
+["Question","What would you do with 10 extra hours a week?"],
+["Question","How many renewals slipped through a spreadsheet last quarter?"],
+["Question","Why does a $200 purchase order take 6 days to approve?"],
+["Question","What's the one task in your business you'd automate first if money weren't a factor?"],
+["Question","If your best employee quit tomorrow, would your process survive?"],
+["Question","How many leads went cold this month before anyone even saw them?"],
+["Question","What's costing you more: hiring another person, or automating the task?"],
+["Question","When did you last take a full day off without checking your phone?"],
+["Question","How many hours a week does your team spend on tasks a workflow could do?"],
+["Question","What would change if every lead got a response in under 60 seconds?"],
+["Myth","Myth: automation is only for big companies. Reality: this $400/month workflow runs inside a 4-person team."],
+["Myth","Myth: AI will feel robotic to your customers. Reality: most can't tell the difference."],
+["Myth","Myth: automation replaces your team. Reality: it gives them their actual job back."],
+["Myth","Myth: you need to be 'technical' to use automation. Reality: you need someone who is."],
+["Myth","Myth: automation is a trend that will fade. Reality: it's becoming baseline infrastructure."],
+["Myth","Myth: automation removes flexibility. Reality: good automation just hands exceptions to a human."],
+["Myth","Myth: this will take months to build. Reality: most single workflows launch inside a week."],
+["Myth","Myth: free templates are 'good enough.' Reality: your process usually needs 3 custom changes they don't cover."],
+["Myth","Myth: it's risky to try. Reality: a pilot workflow proves ROI before you commit to anything bigger."],
+["Myth","Myth: automation is only for tech companies. Reality: this exact workflow runs inside a plumbing company."],
+["Mistake","The #1 automation mistake I see agency owners make, and it's not what you think."],
+["Mistake","Most people automate the wrong step first. Here's how to find the right one."],
+["Mistake","This is the mistake that makes automation projects fail 9 times out of 10."],
+["Mistake","Stop automating tasks before you've actually mapped the process."],
+["Mistake","The reason your last automation attempt didn't stick, and how to fix it this time."],
+["Mistake","Most 'automated' businesses just moved the manual work somewhere less visible."],
+["Mistake","This common CRM setup mistake quietly costs agencies thousands a month."],
+["Mistake","Building automation without monitoring is how workflows silently fail for weeks."],
+["Mistake","The mistake that turns a $400/month automation into a $4,000 headache."],
+["Mistake","Most businesses automate the symptom, not the actual bottleneck."],
+["AI","An AI agent just handled 40 customer questions while you read this post."],
+["AI","This AI agent answers HR policy questions instantly, and never gets tired of repeating itself."],
+["AI","What happens when you let an AI agent write your first-touch sales replies for a week?"],
+["AI","AI agents aren't replacing your team. They're replacing the parts of the job no one liked anyway."],
+["AI","This AI-powered workflow screens 200 resumes in the time it takes to make coffee."],
+["AI","An AI chatbot just resolved 80% of this week's support tickets before a human touched them."],
+["AI","The AI agent that quietly outperformed a $70k/year hire in month one."],
+["AI","Most 'AI-powered' claims are hype. Here's an actual AI agent doing actual work."],
+["AI","This AI agent drafts every proposal in 12 minutes flat, matched to the client's exact ask."],
+["AI","An AI agent now qualifies every lead before a human ever picks up the phone."],
+["Automation","This one workflow replaced 8 hours of weekly admin work."],
+["Automation","The automation that turned a 2-week onboarding process into 2 days."],
+["Automation","This workflow quietly runs 24/7 and no one on the team has to think about it."],
+["Automation","One automation. Zero manual entry. 1,000 leads processed."],
+["Automation","The exact automation stack behind a 6-person agency running like a 20-person team."],
+["Automation","This automation caught an ad spend mistake in 10 seconds flat."],
+["Automation","The automation that gave a founder his Saturdays back."],
+["Automation","This workflow turned a $4,200/month hire into a $400/month system."],
+["Automation","The automation every service business should build before any other."],
+["Automation","This workflow runs quietly in the background and saves 20+ hours a month."],
+["n8n","Here's the exact n8n workflow behind a fully automated lead intake system."],
+["n8n","n8n vs Zapier vs Make: which one actually fits a 10-person agency?"],
+["n8n","This n8n workflow syncs 4 tools together with zero manual entry."],
+["n8n","The n8n automation that replaced a $60k/year ops hire."],
+["n8n","Built this n8n workflow live on a client call. Here's what happened."],
+["n8n","This is the exact n8n canvas behind a fully automated client onboarding flow."],
+["n8n","Why n8n is often the better fit for agencies that need custom logic Zapier can't handle."],
+["n8n","This n8n workflow processes 200 leads a day without a single human touch."],
+["n8n","The self-hosted n8n setup that cut a client's automation costs by 70%."],
+["n8n","Here's the n8n workflow diagram behind a fully automated invoicing system."],
+["Zapier","This simple Zapier automation saved a founder 6 hours a week."],
+["Zapier","Why Zapier is often the right first step, even if you'll outgrow it later."],
+["Zapier","The 3-step Zapier zap that ended manual lead routing for good."],
+["Zapier","This Zapier automation connects your ad platform straight to your CRM in real time."],
+["Zapier","Most people overcomplicate this. A simple Zapier zap solved it in 20 minutes."],
+["Zapier","The Zapier automation behind an ecommerce brand's abandoned cart recovery."],
+["Zapier","Zapier isn't dead. It's still the fastest way to automate this one specific task."],
+["Zapier","This Zapier zap auto-tags every new lead the moment it hits your inbox."],
+["Zapier","The exact Zapier setup that ended double-booked appointments for good."],
+["Zapier","This client's Zapier automation quietly runs 300+ tasks a month with zero oversight needed."],
+["Make","This Make.com scenario handles 4 platforms syncing in real time."],
+["Make","Why Make.com is often the better fit for complex, branching automation logic."],
+["Make","The Make.com scenario behind a fully automated client reporting system."],
+["Make","This Make.com automation cut a clinic's admin time by 6 hours a week."],
+["Make","Built an entire lead-scoring system inside Make.com. Here's the breakdown."],
+["Make","The Make.com scenario that ended manual inventory tracking for a retail brand."],
+["Make","Make.com's visual builder made this complex logic dead simple to maintain."],
+["Make","This Make.com automation routes every support ticket to the right team instantly."],
+["Make","The Make.com scenario behind a real estate brokerage's automated showing scheduler."],
+["Make","This Make.com workflow reconciles expenses automatically every single day."],
+["CRM","Your CRM isn't broken. Your automation around it is missing."],
+["CRM","This CRM automation logs every call and email without a rep lifting a finger."],
+["CRM","The CRM workflow that scores every lead the second it comes in."],
+["CRM","Most CRMs are glorified spreadsheets until you automate what happens inside them."],
+["CRM","This CRM automation routes leads to the right rep in under a second."],
+["CRM","The CRM cleanup automation that ended duplicate contact chaos for good."],
+["CRM","Your CRM should be doing more than storing names. Here's what automation adds."],
+["CRM","This CRM workflow auto-updates deal stages based on actual email activity."],
+["CRM","The CRM automation that gave a sales team back 400 hours a year."],
+["CRM","Stop paying for a CRM you're not actually using. Here's how automation fixes that."],
+["Sales","Your sales team isn't slow. Your follow-up system is."],
+["Sales","This sales automation ended the 3rd-touchpoint follow-up drop-off for good."],
+["Sales","The automation that let reps sell 5 more hours a week."],
+["Sales","This lead-scoring workflow ended wasted calls to unqualified leads."],
+["Sales","Your reps didn't lose that deal. Your follow-up process did."],
+["Sales","The sales automation stack behind a team hitting quota 3 months early."],
+["Sales","This automation qualifies leads before a rep ever picks up the phone."],
+["Sales","Stop losing deals to slow response time. Here's the fix."],
+["Sales","The exact automation that turned cold leads into booked calls automatically."],
+["Sales","This sales workflow auto-nurtures every lead that isn't ready to buy yet."],
+["Marketing","Your leads aren't cold. Your response time is."],
+["Marketing","This marketing automation closed the gap between ad spend and actual follow-up."],
+["Marketing","Stop building reports by hand. Here's what replaced it."],
+["Marketing","The automation that caught a wasted ad spend mistake before it cost thousands."],
+["Marketing","This workflow auto-tags every lead the moment it fills out a form."],
+["Marketing","Marketing shouldn't end at lead capture. Here's how automation closes the loop."],
+["Marketing","The automated nurture sequence that turned cold leads into booked calls."],
+["Marketing","This client's campaign generated leads no one followed up with. Automation fixed that."],
+["Marketing","Your marketing dashboard shouldn't take 5 hours to build every week."],
+["Marketing","The automation that connects every ad platform straight into your CRM."],
+["Business","Predictable businesses aren't lucky. They're systemized."],
+["Business","The businesses winning right now aren't the biggest. They're the most automated."],
+["Business","If your business can't run without you for a week, you don't own a business yet."],
+["Business","Growth without systems is just growth without margin."],
+["Business","The real cost of 'we've always done it this way' is bigger than you think."],
+["Business","Every business has repetitive admin. Here's what that looks like in yours."],
+["Business","The businesses that automate this year won't be scrambling to catch up next year."],
+["Business","Your business isn't understaffed. It's under-systemized."],
+["Business","The gap between manual and automated businesses is widening faster than most owners realize."],
+["Business","A business that depends entirely on you isn't an asset. It's a job."],
+["Agency","The agencies winning right now aren't the biggest. They're the most automated."],
+["Agency","This agency scaled to 3x capacity without hiring a single new employee."],
+["Agency","Client churn dropped after this agency automated their reporting."],
+["Agency","The exact automation stack behind a 6-person agency delivering like a 20-person team."],
+["Agency","Most agencies lose margin to onboarding and reporting, not delivery. Here's the fix."],
+["Agency","This agency owner stopped losing clients to slow communication after automating updates."],
+["Agency","The automation every agency should build before hiring a single account manager."],
+["Agency","This agency's onboarding went from 2 weeks to 2 days with one workflow."],
+["Agency","Stop letting reporting eat your best hours. Automate it instead."],
+["Agency","The agencies that automate their delivery pipeline are the ones actually protecting their margins."]
+];
+
+/* ================= SECTION 12: CTA LIBRARY ================= */
+const CTAS = [
+["Soft CTA","Follow for more breakdowns like this."],
+["Soft CTA","Save this for the next time your team debates automating this."],
+["Soft CTA","Repost if your team needed this reminder today."],
+["Soft CTA","What's your take? Curious how others handle this."],
+["Soft CTA","Tag someone whose business needs this workflow."],
+["Soft CTA","Bookmark this before your next planning meeting."],
+["Soft CTA","Let me know your experience with this in the comments."],
+["Soft CTA","More like this coming all week — follow along."],
+["Soft CTA","Share this with the founder in your life still doing this manually."],
+["Soft CTA","Curious to hear how your team handles this differently."],
+["Soft CTA","If this resonated, there's more where it came from — follow."],
+["Soft CTA","No pitch here, just wanted to share what's working."],
+["Soft CTA","Would love your thoughts on this one."],
+["Soft CTA","Let's discuss — drop your take below."],
+["Soft CTA","This is part of a series — stick around for the next one."],
+["Hard CTA","Book a free 20-minute automation audit — link in bio."],
+["Hard CTA","Ready to automate this? DM me 'START' and let's map it."],
+["Hard CTA","Only 2 build slots left this month — comment 'SLOT' to grab one."],
+["Hard CTA","Book your build call today — no long sales pitch, just a plan."],
+["Hard CTA","Let's fix this before next quarter — book a call."],
+["Hard CTA","Comment 'READY' and I'll send you the next step."],
+["Hard CTA","Stop losing hours to this — book a free workflow audit now."],
+["Hard CTA","Get this running by Friday — book a call this week."],
+["Hard CTA","Let's map your exact process on a free 20-minute call."],
+["Hard CTA","This could be running in your business in under 2 weeks — let's talk."],
+["Hard CTA","Comment 'BUILD' and I'll walk you through what this would look like for you."],
+["Hard CTA","One call. One plan. Book it below."],
+["Hard CTA","Let's scope this out — link in bio to book."],
+["Hard CTA","Serious about fixing this? DM me and let's talk numbers."],
+["Comment CTA","Comment 'TEMPLATE' and I'll send you the free workflow."],
+["Comment CTA","Comment 'AUDIT' for a free breakdown of where you're leaking time."],
+["Comment CTA","Comment 'STACK' and I'll share the exact tools used."],
+["Comment CTA","Comment 'ROI' for the calculator I use with clients."],
+["Comment CTA","Comment 'HOURS' and I'll show you the time breakdown."],
+["Comment CTA","Comment 'WORKFLOW' for the full diagram."],
+["Comment CTA","Comment 'HR BOT' and I'll send the setup guide."],
+["Comment CTA","Comment 'SPEED' for the exact response-time fix."],
+["Comment CTA","Comment 'CART' and I'll send the recovery sequence."],
+["Comment CTA","Comment 'RENEWALS' for the reminder workflow."],
+["Comment CTA","Comment 'SYNC' and I'll walk through the architecture."],
+["Comment CTA","Comment 'IN' if you're automating one process by Friday."],
+["Comment CTA","Comment 'IDEAS' and I'll send 5 automation ideas for your industry."],
+["Comment CTA","Comment 'IT DEPENDS' — genuinely curious what's stopping you."],
+["Comment CTA","Comment 'IT WORKED' if you've automated this already — tell us how."],
+["DM CTA","DM me 'AUDIT' before your competitor does this first."],
+["DM CTA","DM 'STACK' and I'll send the exact tools this workflow used."],
+["DM CTA","DM 'SELL MORE' if you want reps selling instead of doing data entry."],
+["DM CTA","DM 'HIRE' and I'll show you the alternative to hiring for this."],
+["DM CTA","DM 'PIPELINE' for the candidate follow-up automation."],
+["DM CTA","DM 'REMINDERS' and I'll send the exact reminder sequence."],
+["DM CTA","DM 'CRM FLOW' and I'll send the auto-logging setup."],
+["DM CTA","DM 'COACH FLOW' for the onboarding automation template."],
+["DM CTA","DM 'SCHEDULE' and I'll send the scheduling automation."],
+["DM CTA","DM your current stack — I'll tell you honestly if automation fits."],
+["DM CTA","DM 'HELP' if this hit close to home — happy to point you in the right direction."],
+["Lead Magnet CTA","Free download: the exact lead-routing workflow I charge $1,500 for. Link in comments."],
+["Lead Magnet CTA","Grab the free automation audit checklist — link in bio."],
+["Lead Magnet CTA","Free template: the onboarding sequence behind a 2-day client kickoff."],
+["Lead Magnet CTA","Download the ROI calculator I use on every discovery call."],
+["Lead Magnet CTA","Free swipe file: 20 workflow ideas by industry — comment 'SWIPE'."],
+["Lead Magnet CTA","Grab the automation readiness checklist before your next hire decision."],
+["Lead Magnet CTA","Free guide: n8n vs Zapier vs Make for agencies under 20 people."],
+["Lead Magnet CTA","Download the exact discovery call script I use with every new client."],
+["Lead Magnet CTA","Free workflow map: the 5-step lead-to-close automation blueprint."],
+["Lead Magnet CTA","Grab the free 'first automation to build' decision tree."],
+["Consultation CTA","Book a free 20-minute systems audit — I'll show you 3 leaks before we talk price."],
+["Consultation CTA","Let's map your exact process on a free discovery call."],
+["Consultation CTA","Book a call — I'll tell you honestly if automation is a fit before pitching anything."],
+["Consultation CTA","Free 15-minute audit, no pitch, just a report on where time is leaking."],
+["Consultation CTA","Book a strategy call to map your highest-impact automation opportunity."],
+["Consultation CTA","Let's talk through your bottleneck on a free call this week."],
+["Consultation CTA","Book a call and walk away with a clear automation roadmap, whether we work together or not."],
+["Consultation CTA","Free consult: bring your messiest process, I'll show you how to automate it."],
+["Consultation CTA","Book a 30-minute call to see if this fits your exact stack."],
+["Consultation CTA","Let's find your #1 automation opportunity on a free call."],
+["Download CTA","Download the free automation blueprint — link in bio."],
+["Download CTA","Grab the PDF version of this workflow — comment 'PDF'."],
+["Download CTA","Download the exact SOP-to-automation conversion checklist."],
+["Download CTA","Get the free automation ROI worksheet — link below."],
+["Download CTA","Download the client onboarding automation map, free."],
+["Download CTA","Grab the free workflow audit template, no opt-in required."],
+["Download CTA","Download the exact discovery questions I ask every new client."],
+["Free Audit CTA","Book a free automation audit — I'll find your top 3 time leaks."],
+["Free Audit CTA","Free audit: send me your process, I'll map where automation fits."],
+["Free Audit CTA","Get a free audit of your lead response time — comment 'AUDIT'."],
+["Free Audit CTA","Free 20-minute audit call, no pitch, just a report."],
+["Free Audit CTA","Want a free breakdown of where you're losing hours weekly? DM 'AUDIT'."],
+["Free Audit CTA","Free audit spots open this week — comment 'AUDIT' to grab one."],
+["Free Audit CTA","Let me audit your current stack for free before you spend a dollar."],
+["Automation Demo CTA","Watch the exact workflow run live — link in comments."],
+["Automation Demo CTA","Want to see this running on your own data? Book a free demo."],
+["Automation Demo CTA","Here's a 3-minute video of the exact workflow running — link below."],
+["Automation Demo CTA","Book a live build call — I'll map and demo it in real time."],
+["Automation Demo CTA","See the automation in action before you commit to anything — book a demo."],
+["Automation Demo CTA","Comment 'DEMO' and I'll send a recorded walkthrough."],
+["Automation Demo CTA","Watch this workflow process a real lead in real time — link in bio."]
+];
+
+/* ================= SECTION 17: POWER VERBS (300+) ================= */
+const POWER_VERBS = ["Automate","Accelerate","Achieve","Activate","Adapt","Amplify","Analyze","Anticipate","Architect","Ascend","Assemble","Attract","Boost","Bridge","Build","Capture","Capitalize","Catalyze","Centralize","Champion","Clarify","Cleanse","Close","Collapse","Command","Compound","Condense","Configure","Connect","Consolidate","Construct","Convert","Coordinate","Craft","Create","Crush","Cultivate","Customize","Deconstruct","Dedicate","Deliver","Deploy","Design","Detect","Determine","Develop","Diagnose","Dismantle","Dispatch","Disrupt","Dominate","Double","Drive","Eclipse","Eliminate","Empower","Enable","Energize","Engage","Engineer","Enhance","Ensure","Equip","Erase","Escalate","Establish","Eviscerate","Execute","Expand","Expedite","Expose","Extract","Fast-track","Fix","Flow","Forecast","Forge","Formalize","Fortify","Fuel","Generate","Grow","Guarantee","Guide","Harden","Harness","Harvest","Heal","Hone","Ignite","Illuminate","Implement","Improve","Increase","Influence","Inject","Innovate","Inspect","Install","Integrate","Intercept","Investigate","Launch","Lead","Leverage","Liberate","Lift","Localize","Lock in","Magnify","Maintain","Manage","Manufacture","Map","Maximize","Measure","Mechanize","Mend","Migrate","Minimize","Mobilize","Model","Modernize","Monetize","Monitor","Multiply","Navigate","Neutralize","Nurture","Obliterate","Onboard","Operate","Optimize","Orchestrate","Organize","Outpace","Outperform","Overcome","Overhaul","Own","Perfect","Pilot","Pinpoint","Pioneer","Plug","Position","Power","Predict","Prevent","Prioritize","Process","Produce","Profit","Program","Project","Propel","Protect","Prove","Purge","Push","Qualify","Quantify","Rally","Rank","Rapid-fire","Rebuild","Reclaim","Recover","Rectify","Redefine","Reduce","Reengineer","Refine","Reframe","Refresh","Regain","Reignite","Reinforce","Reinvent","Release","Relieve","Remove","Renew","Reorganize","Repair","Replicate","Reset","Resolve","Restore","Restructure","Reveal","Revitalize","Revolutionize","Route","Run","Safeguard","Save","Scale","Schedule","Score","Screen","Secure","Seize","Sell","Sequence","Sharpen","Shield","Shift","Shorten","Simplify","Skyrocket","Slash","Solve","Sort","Spark","Speed up","Spike","Stabilize","Stack","Standardize","Streamline","Strengthen","Structure","Supercharge","Surge","Surpass","Sustain","Sync","Systemize","Tackle","Tailor","Target","Test","Track","Trailblaze","Train","Transform","Trigger","Triple","Troubleshoot","Turbocharge","Uncover","Unify","Unleash","Unlock","Upgrade","Uplift","Validate","Verify","Visualize","Win","Yield","Zero in","Activate-flow","Auto-generate","Auto-log","Auto-route","Auto-tag","Auto-nurture","Auto-qualify","Auto-schedule","Auto-sync","Auto-respond","Auto-approve","Auto-escalate","Auto-reconcile","Auto-summarize","Broadcast","Calibrate","Chart","Codify","Compile","Compress","Consult","Contain","Convert-more","Coordinate-teams","Curate","Decode","Decongest","Delegate","Demystify","Depersonalize-risk","Detoxify","Digitize","Distill","Diversify","Document","Downsize-effort","Dramatize-results","Enact","Encode","Enrich","Escrow-trust","Fast-forward","Filter","Finalize","Fine-tune","Firm-up","Flag","Foolproof","Frame-up","Free up","Front-load","Fulfill","Funnel","Gain","Gate-keep","Grant","Groom","Halve","Hand off","Head off","Highlight","Hyper-personalize","Index","Infuse","Inspire","Instill","Instrument","Interlink","Intervene","Jump-start","Kickstart","Knockout","Land","Layer","Link","Live-track","Load-balance","Log","Loop-in","Loosen","Lower","Machine-check","Maintain-uptime","Map-out","Match","Mine","Model-out","Modularize","Monetize-time","Mount","Muscle-through","Nail","Net","Nix","Normalize","Notarize","Nudge","Offload","Ok-check","Outline","Overtake","Pace","Package","Parse","Patch","Pave","Peak","Persist","Personalize","Phase-in","Pinch-off","Plot","Point","Poll","Post","Preempt","Prep","Preserve","Prime","Print","Prioritize-leads","Probe","Process-map","Prompt","Prop-up","Prospect","Publish","Pull","Punch-up","Purify","Put-in-motion","Quash","Quell","Quicken","Quiet-the-noise","Rack-up","Radiate","Raise","Ramp-up","Ratify","Reallocate","Rebound","Rebrand","Recap","Recharge","Recognize","Reconcile","Recruit","Rectify-errors","Redeploy","Rediscover","Redouble","Reduce-costs","Reformat","Refuel","Regularize","Rehabilitate","Rekindle","Relaunch","Relay","Remap","Remind","Reorient","Repackage","Repave","Replay","Report","Repurpose","Reroute","Reshape","Reship","Resize","Resource","Respond","Restock","Resurface","Retain","Retarget","Rethink","Retool","Retrieve","Reunite","Revamp","Reverse-engineer","Reweight","Ride","Ring-fence","Rise","Roadmap","Rocket","Round-off","Route-around"];
+
+/* ================= SECTION 16: WORDS THAT SELL (categorized) ================= */
+const WORDS_THAT_SELL = {
+"Trust Words": ["Proven","Transparent","Documented","Verified","Certified","Reliable","Accountable","Guaranteed","Honest","Consistent","Track record","No hidden fees","Real results","Case-studied","Client-tested","Backed by data","Straightforward","Dependable","Established","Credible"],
+"Urgency Words": ["Now","Today","Limited","Before it's gone","Last chance","Deadline","Closing soon","Only 2 left","This week only","Don't wait","Time-sensitive","Act fast","Running out","Final call","Right now"],
+"Authority Words": ["Expert","Specialist","Certified","120+ builds","Battle-tested","Industry-leading","Trusted by","Award-recognized","Veteran","Proven framework","Field-tested","Data-backed","Advisor","Architect","Practitioner"],
+"Curiosity Words": ["Secret","Overlooked","Hidden","Rarely discussed","Little-known","Behind the scenes","What nobody tells you","The real reason","Surprising","Unexpected","Counterintuitive","The catch","Here's why","Turns out"],
+"Luxury Words": ["Premium","Elite","Bespoke","White-glove","Concierge","Exclusive","Curated","Signature","Tailored","High-touch","First-class","Boutique","Refined","Polished"],
+"Safety Words": ["Secure","Protected","Compliant","Encrypted","Risk-free","Safeguarded","Backed up","Monitored","Fail-safe","Audited","Insured","Vetted","Controlled","Verified access"],
+"Transformation Words": ["Transform","Reinvent","Overhaul","Rebuild","Revolutionize","Evolve","Upgrade","Elevate","Reimagine","Modernize","Metamorphosis","Breakthrough","Shift","Leap forward"],
+"Result Words": ["Results","ROI","Revenue","Growth","Output","Conversion","Win rate","Retention","Margin","Yield","Return","Outcome","Performance","Impact","Uplift"],
+"Automation Words": ["Workflow","System","Pipeline","Integration","Trigger","Sync","Automation stack","Node","Scenario","Zap","Blueprint","Framework","Engine","Route","Sequence"],
+"AI Words": ["AI agent","Intelligent","Autonomous","Machine-assisted","Smart routing","Predictive","AI-powered","Adaptive","Self-learning","Cognitive","Generative","AI-driven","Contextual","Real-time reasoning"]
+};
+
+/* ================= SECTION 18: EMOTIONAL WORDS (300+) ================= */
+const EMOTIONAL_WORDS = ["Relief","Frustration","Overwhelm","Exhaustion","Anxiety","Fear","Dread","Regret","Guilt","Shame","Resentment","Burnout","Panic","Stress","Worry","Confusion","Doubt","Hesitation","Discomfort","Pressure","Tension","Uncertainty","Restlessness","Insecurity","Vulnerability","Hope","Confidence","Excitement","Relief","Pride","Joy","Satisfaction","Triumph","Optimism","Gratitude","Calm","Peace","Clarity","Freedom","Empowerment","Control","Certainty","Security","Stability","Momentum","Inspiration","Motivation","Ambition","Determination","Curiosity","Wonder","Anticipation","Delight","Elation","Belonging","Connection","Trust","Admiration","Respect","Validation","Recognition","Achievement","Fulfillment","Purpose","Legacy","Vision","Focus","Ease","Comfort","Reassurance","Safety","Protection","Warmth","Loyalty","Devotion","Passion","Energy","Drive","Grit","Resilience","Strength","Courage","Boldness","Conviction","Certainty","Assurance","Composure","Serenity","Contentment","Gladness","Cheerfulness","Enthusiasm","Eagerness","Zeal","Fervor","Vigor","Vitality","Liveliness","Sparkle","Spark","Buzz","Thrill","Rush","Adrenaline","Euphoria","Bliss","Ecstasy","Rapture","Awe","Amazement","Astonishment","Surprise","Shock","Disbelief","Skepticism","Suspicion","Wariness","Caution","Nervousness","Apprehension","Unease","Discontent","Displeasure","Irritation","Annoyance","Aggravation","Exasperation","Impatience","Agitation","Turmoil","Chaos","Disarray","Disorder","Instability","Volatility","Fragility","Weariness","Fatigue","Depletion","Drain","Numbness","Emptiness","Isolation","Loneliness","Alienation","Disconnection","Abandonment","Rejection","Neglect","Overlooked","Invisible","Unseen","Unheard","Unappreciated","Undervalued","Underestimated","Doubted","Dismissed","Belittled","Diminished","Suppressed","Constrained","Trapped","Stuck","Stagnant","Paralyzed","Frozen","Blocked","Stifled","Suffocated","Overburdened","Overloaded","Swamped","Buried","Drowning","Sinking","Falling behind","Racing","Rushing","Scrambling","Firefighting","Reacting","Coping","Surviving","Enduring","Persevering","Pushing through","Grinding","Hustling","Striving","Reaching","Climbing","Rising","Soaring","Flourishing","Thriving","Blossoming","Expanding","Growing","Advancing","Progressing","Evolving","Transforming","Breaking through","Overcoming","Conquering","Winning","Succeeding","Excelling","Mastering","Commanding","Leading","Guiding","Inspiring","Uplifting","Encouraging","Supporting","Nurturing","Caring","Compassionate","Empathetic","Understanding","Considerate","Thoughtful","Generous","Kind","Gentle","Patient","Steady","Grounded","Centered","Balanced","Harmonious","Aligned","Synchronized","Unified","Cohesive","Integrated","Connected","Engaged","Present","Attentive","Aware","Mindful","Perceptive","Insightful","Sharp","Alert","Focused","Clear-headed","Decisive","Resolute","Steadfast","Unwavering","Committed","Dedicated","Loyal","Faithful","Reliable","Dependable","Trustworthy","Honest","Authentic","Genuine","Sincere","Real","Grounded","Humble","Modest","Gracious","Appreciative","Thankful","Blessed","Fortunate","Lucky","Privileged","Empowered","Liberated","Unburdened","Unshackled","Released","Freed","Lightened","Refreshed","Renewed","Restored","Revived","Rejuvenated","Recharged","Reinvigorated","Reawakened","Reborn","Transformed","Elevated","Uplifted","Inspired","Motivated","Driven","Fueled","Ignited","Sparked","Charged","Energized","Activated","Mobilized","Galvanized","Rallied","United","Emboldened","Empowered","Fearless","Brave","Daring","Bold","Confident","Assured","Composed","Poised","Self-assured","Capable","Competent","Skilled","Accomplished","Proficient","Masterful","Expert","Authoritative","Respected","Admired","Esteemed","Valued","Cherished","Treasured","Celebrated","Honored","Recognized","Acknowledged","Seen","Heard","Understood","Validated","Affirmed","Reassured","Comforted","Soothed","Calmed","Settled","Grounded","Anchored","Steady","Secure","Protected","Shielded","Guarded","Defended","Safe","Sheltered","Fortified","Strengthened","Reinforced","Bolstered","Supported","Backed","Championed","Advocated for","Represented","Included","Welcomed","Embraced","Accepted","Belonging","Connected","Bonded","Linked","Tied","United","Together","Whole","Complete","Fulfilled","Satisfied","Content","Peaceful","Serene","Tranquil","Still","Quiet","Restful","Rested"];
+
+/* ============================================================
+   SECTION RENDERERS
+   ============================================================ */
+
+function esc(s){ return (s+"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function copyBtn(text){
+  const id = "c"+Math.random().toString(36).slice(2,9);
+  return `<button class="copybtn" data-copy="${esc(text).replace(/"/g,'&quot;')}" onclick="doCopy(this)">copy ⧉</button>`;
+}
+function doCopy(btn){
+  const text = btn.getAttribute('data-copy');
+  const ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  btn.textContent = "copied ✓"; btn.classList.add('copied');
+  setTimeout(()=>{ btn.textContent="copy ⧉"; btn.classList.remove('copied'); }, 1400);
+}
+
+function psychCard(p){
+  return `<div class="card" data-search="${esc(p.name+' '+p.def+' '+p.why+' '+p.example+' '+p.automation+' '+p.post+' '+p.cta).toLowerCase()}">
+    <h3>${esc(p.name)}</h3>
+    <dl>
+      <dt>Definition</dt><dd>${esc(p.def)}</dd>
+      <dt>Why it works</dt><dd>${esc(p.why)}</dd>
+      <dt>LinkedIn example</dt><dd>${esc(p.example)}</dd>
+      <dt>Automation example</dt><dd>${esc(p.automation)}</dd>
+      <dt>Post idea</dt><dd>${esc(p.post)}</dd>
+      <dt>CTA example</dt>
+      <dd class="copyline"><span>${esc(p.cta)}</span>${copyBtn(p.cta)}</dd>
+    </dl>
+  </div>`;
+}
+
+function awarenessCard(a){
+  return `<div class="card" data-search="${esc(Object.values(a).join(' ')).toLowerCase()}">
+    <h3><span class="tag">${esc(a.stage)}</span></h3>
+    <dl>
+      <dt>What they think</dt><dd>${esc(a.think)}</dd>
+      <dt>What they feel</dt><dd>${esc(a.feel)}</dd>
+      <dt>Content they need</dt><dd>${esc(a.content)}</dd>
+      <dt>Best LinkedIn post</dt><dd>${esc(a.post)}</dd>
+      <dt>Best CTA</dt><dd>${esc(a.cta)}</dd>
+      <dt>Automation angle</dt><dd>${esc(a.angle)}</dd>
+    </dl>
+  </div>`;
+}
+
+function decisionMakerCard(d){
+  return `<div class="card" data-search="${esc(Object.values(d).join(' ')).toLowerCase()}">
+    <h3><span class="tag">${esc(d.role)}</span></h3>
+    <dl>
+      <dt>Goals</dt><dd>${esc(d.goals)}</dd>
+      <dt>Fears</dt><dd>${esc(d.fears)}</dd>
+      <dt>KPIs</dt><dd>${esc(d.kpis)}</dd>
+      <dt>Pain</dt><dd>${esc(d.pain)}</dd>
+      <dt>Buying trigger</dt><dd>${esc(d.trigger)}</dd>
+      <dt>Content angle</dt><dd>${esc(d.angle)}</dd>
+      <dt>CTA</dt><dd class="copyline"><span>${esc(d.cta)}</span>${copyBtn(d.cta)}</dd>
+    </dl>
+  </div>`;
+}
+
+function desireCard(d){
+  return `<div class="card" data-search="${esc(Object.values(d).join(' ')).toLowerCase()}">
+    <h3><span class="tag">${esc(d.desire)}</span></h3>
+    <dl>
+      <dt>Underlying emotion</dt><dd>${esc(d.emotion)}</dd>
+      <dt>Reason</dt><dd>${esc(d.reason)}</dd>
+      <dt>Automation opportunity</dt><dd>${esc(d.automation)}</dd>
+      <dt>Content angle</dt><dd>${esc(d.angle)}</dd>
+    </dl>
+  </div>`;
+}
+
+function triggerCard(t){
+  return `<div class="card" data-search="${esc(Object.values(t).join(' ')).toLowerCase()}">
+    <h3><span class="tag">${esc(t.trigger)}</span></h3>
+    <dl><dt>How to use it</dt><dd>${esc(t.use)}</dd><dt>Example</dt><dd>${esc(t.example)}</dd></dl>
+  </div>`;
+}
+
+function formulaCard(f){
+  return `<div class="card" data-search="${esc(Object.values(f).join(' ')).toLowerCase()}">
+    <h3>${esc(f.name)}</h3>
+    <dl><dt>Structure</dt><dd>${esc(f.structure)}</dd><dt>Automation example</dt><dd>${esc(f.automationExample)}</dd></dl>
+  </div>`;
+}
+
+function personalityCard(p){
+  return `<div class="card" data-search="${esc(Object.values(p).join(' ')).toLowerCase()}">
+    <h3><span class="tag">${esc(p.type)}</span></h3>
+    <dl>
+      <dt>Communication style</dt><dd>${esc(p.comm)}</dd>
+      <dt>Buying style</dt><dd>${esc(p.buying)}</dd>
+      <dt>Decision speed</dt><dd>${esc(p.speed)}</dd>
+      <dt>Content preference</dt><dd>${esc(p.content)}</dd>
+      <dt>Automation offer angle</dt><dd>${esc(p.angle)}</dd>
+    </dl>
+  </div>`;
+}
+
+function colorCard(c){
+  return `<div class="card" data-search="${esc(Object.values(c).join(' ')).toLowerCase()}">
+    <h3><span style="width:14px;height:14px;border-radius:4px;display:inline-block;background:${c.color.toLowerCase().replace(' / ','/').split('/')[0].replace(/\s/g,'')};border:1px solid var(--border)"></span> ${esc(c.color)}</h3>
+    <dl><dt>Meaning</dt><dd>${esc(c.meaning)}</dd><dt>Best for</dt><dd>${esc(c.bestFor)}</dd></dl>
+  </div>`;
+}
+
+function tableFrom(headers, rows, searchIdx){
+  const head = headers.map(h=>`<th>${esc(h)}</th>`).join('');
+  const body = rows.map(r=>{
+    const search = esc(r.join(' ')).toLowerCase();
+    return `<tr data-search="${search}">${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`;
+  }).join('');
+  return `<div class="tablewrap"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
+function itemListFrom(items){ // items: [category, text]
+  const cats = Array.from(new Set(items.map(i=>i[0])));
+  const chips = cats.map(c=>`<span class="chip" data-cat="${esc(c)}" onclick="toggleChip(this)">${esc(c)}</span>`).join('');
+  const rows = items.map(([cat,txt])=>{
+    return `<div class="item-row" data-cat="${esc(cat)}" data-search="${esc(cat+' '+txt).toLowerCase()}">
+      <span class="cat">${esc(cat)}</span><span class="txt">${esc(txt)}</span>${copyBtn(txt)}
+    </div>`;
+  }).join('');
+  const listId = "list"+Math.random().toString(36).slice(2,8);
+  return `<div class="chipfilters" data-list="${listId}">${chips}</div><div class="itemlist" id="${listId}">${rows}</div>`;
+}
+
+function wordCloudFrom(words){
+  return `<div class="wordcloud">${words.map(w=>`<span class="wordchip" data-search="${esc(w).toLowerCase()}" onclick="doCopy(this)" data-copy="${esc(w)}">${esc(w)}</span>`).join('')}</div>`;
+}
+
+function wordsThatSellRender(obj){
+  return Object.entries(obj).map(([group,words])=>{
+    return `<div class="wordgroup"><h4>${esc(group)}</h4>${wordCloudFrom(words)}</div>`;
+  }).join('');
+}
+
+function checklistRender(items){
+  return `<ul class="checklist">${items.map((t,i)=>`<li data-search="${esc(t).toLowerCase()}"><input type="checkbox" id="chk${i}"><label for="chk${i}">${esc(t)}</label></li>`).join('')}</ul>`;
+}
+
+function flowRender(steps){
+  return `<div class="flow-steps">${steps.map((s,i)=>`
+    <div class="flow-step" data-search="${esc(s.title+' '+s.desc).toLowerCase()}">
+      <div class="fdot">${i+1}</div>
+      <div class="fbody"><h4>${esc(s.title)}</h4><p>${esc(s.desc)}</p></div>
+    </div>`).join('')}</div>`;
+}
+
+/* ============================================================
+   SECTION REGISTRY
+   ============================================================ */
+const SECTIONS = [
+  {id:"s1", num:"01", title:"Buyer Psychology", sub:"24 core principles behind why people buy — with LinkedIn-ready examples.",
+    body: `<p class="intro-line">Use this as your daily lookup: pick one principle, match it to today's client story or result, and write the post around it.</p><div class="grid">${PSYCH.map(psychCard).join('')}</div>`},
+  {id:"s2", num:"02", title:"Buyer Awareness Stages", sub:"Unaware → Most Aware. Match your content and CTA to where the reader actually is.",
+    body: `<div class="grid">${AWARENESS.map(awarenessCard).join('')}</div>`},
+  {id:"s3", num:"03", title:"Customer Pain Points by Industry", sub:"27 categorized pains across 12 industries — pain, emotion, cost, automation, hook, offer.",
+    body: (()=>{
+      const rows = PAINS.map(p=>[p.industry,p.pain,p.emotion,p.cost,p.automation,p.hook,p.offer]);
+      const cats = Array.from(new Set(PAINS.map(p=>p.industry)));
+      const chips = cats.map(c=>`<span class="chip" data-cat="${esc(c)}" onclick="toggleTableChip(this,'painTable')">${esc(c)}</span>`).join('');
+      return `<div class="chipfilters">${chips}</div>` +
+        `<div class="tablewrap"><table id="painTable"><thead><tr><th>Industry</th><th>Pain</th><th>Emotion</th><th>Cost</th><th>Automation Opportunity</th><th>LinkedIn Hook</th><th>Offer Angle</th></tr></thead><tbody>` +
+        PAINS.map(p=>`<tr data-cat="${esc(p.industry)}" data-search="${esc(Object.values(p).join(' ')).toLowerCase()}"><td>${esc(p.industry)}</td><td>${esc(p.pain)}</td><td>${esc(p.emotion)}</td><td>${esc(p.cost)}</td><td>${esc(p.automation)}</td><td>${esc(p.hook)}</td><td>${esc(p.offer)}</td></tr>`).join('') +
+        `</tbody></table></div>`;
+    })()},
+  {id:"s4", num:"04", title:"Customer Desires", sub:"The 10 outcomes every buyer is really chasing.",
+    body: `<div class="grid">${DESIRES.map(desireCard).join('')}</div>`},
+  {id:"s5", num:"05", title:"Objections (100+)", sub:"Reason, psychology, response, and a content idea for every objection you'll hear.",
+    body: tableFrom(["Objection","Psychology / Reason","Response","LinkedIn Content Idea"], OBJECTIONS)},
+  {id:"s6", num:"06", title:"Decision Maker Profiles", sub:"12 roles: goals, fears, KPIs, pain, buying trigger, content angle, CTA.",
+    body: `<div class="grid">${DECISION_MAKERS.map(decisionMakerCard).join('')}</div>`},
+  {id:"s7", num:"07", title:"Demographics", sub:"Who's actually buying automation services, in plain numbers.",
+    body: tableFrom(["Trait","What it means for your content"], DEMOGRAPHICS.map(d=>[d.trait,d.note]))},
+  {id:"s8", num:"08", title:"Psychographics", sub:"Values, lifestyle, motivations, fears — the inner world of your buyer.",
+    body: tableFrom(["Trait","What it means for your content"], PSYCHOGRAPHICS.map(d=>[d.trait,d.note]))},
+  {id:"s9", num:"09", title:"Emotional Triggers", sub:"15 triggers with a ready-to-use example line for each.",
+    body: `<div class="grid">${TRIGGERS.map(triggerCard).join('')}</div>`},
+  {id:"s10", num:"10", title:"LinkedIn Copywriting Formulas", sub:"13 proven structures, each with an automation-specific example.",
+    body: `<div class="grid">${FORMULAS.map(formulaCard).join('')}</div>`},
+  {id:"s11", num:"11", title:"Hook Library", sub:"200+ hooks across 18 categories — filter, search, copy.",
+    body: itemListFrom(HOOKS)},
+  {id:"s12", num:"12", title:"CTA Library", sub:"90+ CTAs across 9 categories — soft, hard, comment, DM, and more.",
+    body: itemListFrom(CTAS)},
+  {id:"s13", num:"13", title:"Content Idea Generator", sub:"Audience → Problem → Emotion → Automation → Hook → Story → CTA → Offer.",
+    body: tableFrom(["Audience","Problem","Emotion","Automation","Hook","Story","CTA","Offer"], CONTENT_IDEAS)},
+  {id:"s14", num:"14", title:"Buyer Personality Types", sub:"Analytical, Driver, Expressive, Amiable — how to talk to each.",
+    body: `<div class="grid">${PERSONALITY_TYPES.map(personalityCard).join('')}</div>`},
+  {id:"s15", num:"15", title:"Color Psychology", sub:"What each color signals in business, tech, and finance contexts.",
+    body: `<div class="grid">${COLORS.map(colorCard).join('')}</div>`},
+  {id:"s16", num:"16", title:"Words That Sell", sub:"10 categorized word banks — trust, urgency, authority, and more.",
+    body: wordsThatSellRender(WORDS_THAT_SELL)},
+  {id:"s17", num:"17", title:"Power Verbs", sub:"300+ high-energy verbs for hooks, CTAs, and headlines. Click any word to copy it.",
+    body: wordCloudFrom(POWER_VERBS)},
+  {id:"s18", num:"18", title:"Emotional Words", sub:"300+ emotional words to precisely name how your reader feels. Click to copy.",
+    body: wordCloudFrom(EMOTIONAL_WORDS)},
+  {id:"s19", num:"19", title:"LinkedIn Post Checklist", sub:"Run through this before every post goes live.",
+    body: checklistRender(CHECKLIST)},
+  {id:"s20", num:"20", title:"Daily Content Workflow", sub:"The 9-step loop from morning scan to repurposing.",
+    body: flowRender(WORKFLOW_STEPS)}
+];
+
+/* ============================================================
+   PAGE BUILD
+   ============================================================ */
+function buildPage(){
+  const container = document.getElementById('sections');
+  container.innerHTML = SECTIONS.map(s=>`
+    <section class="block" id="${s.id}">
+      <div class="block-head" onclick="toggleBlock('${s.id}')">
+        <div class="htitle">
+          <span class="num">${s.num}</span>
+          <div><h2>${esc(s.title)}</h2><div class="sub">${esc(s.sub)}</div></div>
+        </div>
+        <span class="chev">›</span>
+      </div>
+      <div class="block-body">${s.body}</div>
+    </section>
+  `).join('');
+
+  const navList = document.getElementById('navList');
+  navList.innerHTML = SECTIONS.map(s=>`
+    <li><a href="#${s.id}" data-navtext="${esc(s.title).toLowerCase()}" onclick="openAndScroll('${s.id}')"><span class="node-dot"></span>${esc(s.title)}</a></li>
+  `).join('');
+}
+
+function toggleBlock(id, forceOpen){
+  const el = document.getElementById(id);
+  if(forceOpen === true){ el.classList.add('open'); return; }
+  if(forceOpen === false){ el.classList.remove('open'); return; }
+  el.classList.toggle('open');
+}
+function openAndScroll(id){
+  toggleBlock(id, true);
+  setTimeout(()=>{ document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
+  if(window.innerWidth <= 900){ closeSidebar(); }
+}
+
+function toggleChip(chip){
+  const wrap = chip.parentElement;
+  const listId = wrap.getAttribute('data-list');
+  const list = document.getElementById(listId);
+  const wasActive = chip.classList.contains('active');
+  wrap.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  if(!wasActive){ chip.classList.add('active'); }
+  const activeCat = wasActive ? null : chip.getAttribute('data-cat');
+  list.querySelectorAll('.item-row').forEach(row=>{
+    row.style.display = (!activeCat || row.getAttribute('data-cat')===activeCat) ? '' : 'none';
+  });
+}
+
+function toggleTableChip(chip, tableId){
+  const wrap = chip.parentElement;
+  const table = document.getElementById(tableId);
+  const wasActive = chip.classList.contains('active');
+  wrap.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  if(!wasActive){ chip.classList.add('active'); }
+  const activeCat = wasActive ? null : chip.getAttribute('data-cat');
+  table.querySelectorAll('tbody tr').forEach(row=>{
+    row.style.display = (!activeCat || row.getAttribute('data-cat')===activeCat) ? '' : 'none';
+  });
+}
+
+/* ============================================================
+   GLOBAL SEARCH
+   ============================================================ */
+function runGlobalSearch(term){
+  term = term.trim().toLowerCase();
+  const countEl = document.getElementById('searchCount');
+  if(!term){
+    document.querySelectorAll('[data-search]').forEach(el=> el.style.display = '');
+    document.querySelectorAll('section.block').forEach(el=> el.style.display = '');
+    countEl.textContent = '';
+    return;
+  }
+  let totalMatches = 0;
+  document.querySelectorAll('section.block').forEach(block=>{
+    const searchables = block.querySelectorAll('[data-search]');
+    let blockMatches = 0;
+    if(searchables.length){
+      searchables.forEach(el=>{
+        const match = el.getAttribute('data-search').includes(term);
+        el.style.display = match ? '' : 'none';
+        if(match) blockMatches++;
+      });
+      block.style.display = blockMatches ? '' : 'none';
+      if(blockMatches) toggleBlock(block.id, true);
+      totalMatches += blockMatches;
+    } else {
+      const text = block.innerText.toLowerCase();
+      const match = text.includes(term);
+      block.style.display = match ? '' : 'none';
+      if(match){ totalMatches++; toggleBlock(block.id, true); }
+    }
+  });
+  countEl.textContent = totalMatches + " match" + (totalMatches===1?'':'es');
+}
+
+/* ============================================================
+   INIT / UI WIRING
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', ()=>{
+  buildPage();
+
+  // Restore theme
+  let theme = 'dark';
+  try{ theme = localStorage.getItem('cheatsheet_theme') || 'dark'; }catch(e){}
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('themeToggle').textContent = theme === 'dark' ? '☀ Light' : '● Dark';
+
+  // Open first section by default
+  toggleBlock('s1', true);
+
+  document.getElementById('globalSearch').addEventListener('input', e=> runGlobalSearch(e.target.value));
+
+  document.getElementById('navFilter').addEventListener('input', e=>{
+    const term = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('#navList a').forEach(a=>{
+      a.parentElement.style.display = a.getAttribute('data-navtext').includes(term) ? '' : 'none';
+    });
+  });
+
+  document.getElementById('expandAll').addEventListener('click', ()=>{
+    document.querySelectorAll('section.block').forEach(b=> b.classList.add('open'));
+  });
+  document.getElementById('collapseAll').addEventListener('click', ()=>{
+    document.querySelectorAll('section.block').forEach(b=> b.classList.remove('open'));
+  });
+  document.getElementById('printBtn').addEventListener('click', ()=>{
+    document.querySelectorAll('section.block').forEach(b=> b.classList.add('open'));
+    setTimeout(()=> window.print(), 100);
+  });
+  document.getElementById('themeToggle').addEventListener('click', ()=>{
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    document.getElementById('themeToggle').textContent = next === 'dark' ? '☀ Light' : '● Dark';
+    try{ localStorage.setItem('cheatsheet_theme', next); }catch(e){}
+  });
+
+  document.getElementById('menuBtn').addEventListener('click', ()=>{
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('overlay').classList.add('show');
+  });
+  document.getElementById('overlay').addEventListener('click', closeSidebar);
+
+  // Active nav highlight on scroll
+  if(typeof IntersectionObserver !== 'undefined'){
+    const navLinks = Array.from(document.querySelectorAll('#navList a'));
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          navLinks.forEach(l=> l.classList.remove('active'));
+          const link = document.querySelector(`#navList a[href="#${entry.target.id}"]`);
+          if(link) link.classList.add('active');
+        }
+      });
+    }, {rootMargin: "-10% 0px -70% 0px"});
+    document.querySelectorAll('section.block').forEach(b=> observer.observe(b));
+  }
+});
+
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+</script>
+</body>
+</html>
